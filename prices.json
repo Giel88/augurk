@@ -1,0 +1,398 @@
+{
+ "updated": "2026-12-20T13:08Z",
+ "source": "Checkjebon (AH)",
+ "items": {
+  "pasta": [
+   {
+    "n": "AH Macaroni",
+    "p": 0.95,
+    "pk": 1000.0,
+    "pack": "1 kg",
+    "l": "wi543589/ah-macaroni"
+   },
+   {
+    "n": "AH Macaroni",
+    "p": 0.55,
+    "pk": 500.0,
+    "pack": "500 g",
+    "l": "wi375756/ah-macaroni"
+   }
+  ],
+  "rijst": [
+   {
+    "n": "AH Langgraan rijst",
+    "p": 1.19,
+    "pk": 1000.0,
+    "pack": "1 kg",
+    "l": "wi197575/ah-langgraan-rijst"
+   },
+   {
+    "n": "AH Witte snelkook rijst",
+    "p": 0.89,
+    "pk": 400.0,
+    "pack": "400 g",
+    "l": "wi948/ah-witte-snelkook-rijst"
+   }
+  ],
+  "aardappelen": [
+   {
+    "n": "AH Aardappelen kruimig",
+    "p": 1.49,
+    "pk": 800.0,
+    "pack": "800 g",
+    "l": "wi482757/ah-aardappelen-kruimig"
+   }
+  ],
+  "ui": [
+   {
+    "n": "AH Gele uien",
+    "p": 1.45,
+    "pk": 12.0,
+    "pack": "1,5 kg",
+    "l": "wi41246/ah-gele-uien"
+   },
+   {
+    "n": "AH Gele uien",
+    "p": 0.99,
+    "pk": 8.0,
+    "pack": "1 kg",
+    "l": "wi4083/ah-gele-uien"
+   },
+   {
+    "n": "AH Gele uien",
+    "p": 0.89,
+    "pk": 3.0,
+    "pack": "3 stuks",
+    "l": "wi525847/ah-gele-uien"
+   }
+  ],
+  "knoflook": [
+   {
+    "n": "AH Knoflook",
+    "p": 1.29,
+    "pk": 20.0,
+    "pack": "2 stuks",
+    "l": "wi4160/ah-knoflook"
+   }
+  ],
+  "wortelen": [
+   {
+    "n": "AH Wortelen",
+    "p": 1.15,
+    "pk": 680.0,
+    "pack": "680 g",
+    "l": "wi39144/ah-wortelen"
+   },
+   {
+    "n": "AH Wortelen",
+    "p": 1.09,
+    "pk": 500.0,
+    "pack": "500 g",
+    "l": "wi221495/ah-wortelen"
+   },
+   {
+    "n": "AH Wortelen",
+    "p": 0.79,
+    "pk": 340.0,
+    "pack": "340 g",
+    "l": "wi806/ah-wortelen"
+   }
+  ],
+  "tomatenblokjes": [
+   {
+    "n": "AH Tomatenblokjes",
+    "p": 0.59,
+    "pk": 1,
+    "pack": "400 g",
+    "l": "wi30851/ah-tomatenblokjes"
+   }
+  ],
+  "kidneybonen": [
+   {
+    "n": "AH Terra Kidneybonen",
+    "p": 0.65,
+    "pk": 1,
+    "pack": "400 g",
+    "l": "wi30428/ah-terra-kidneybonen"
+   }
+  ],
+  "kikkererwten": [
+   {
+    "n": "AH Terra Kikkererwten",
+    "p": 0.99,
+    "pk": 1,
+    "pack": "400 g",
+    "l": "wi167873/ah-terra-kikkererwten"
+   }
+  ],
+  "mais": [
+   {
+    "n": "AH Maiskorrels fris en knapperig",
+    "p": 1.19,
+    "pk": 1,
+    "pack": "340 g",
+    "l": "wi800/ah-maiskorrels-fris-en-knapperig"
+   }
+  ],
+  "tonijn": [
+   {
+    "n": "Statesman Tonijn stukken in water",
+    "p": 1.35,
+    "pk": 1,
+    "pack": "160 g",
+    "l": "wi420789/statesman-tonijn-stukken-in-water"
+   }
+  ],
+  "linzen": [
+   {
+    "n": "AH Terra Biologisch rode linzen",
+    "p": 1.99,
+    "pk": 500.0,
+    "pack": "500 g",
+    "l": "wi469879/ah-terra-biologisch-rode-linzen"
+   }
+  ],
+  "gehakt": [
+   {
+    "n": "AH Gemengd gehakt",
+    "p": 4.79,
+    "pk": 500.0,
+    "pack": "500 g",
+    "l": "wi561333/ah-gemengd-gehakt"
+   },
+   {
+    "n": "AH Gemengd gehakt",
+    "p": 3.59,
+    "pk": 300.0,
+    "pack": "300 g",
+    "l": "wi561331/ah-gemengd-gehakt"
+   }
+  ],
+  "kipfilet": [
+   {
+    "n": "AH Scharrel kipdijfilet",
+    "p": 6.24,
+    "pk": 480.0,
+    "pack": "ca. 480 g",
+    "l": "wi197231/ah-scharrel-kipdijfilet"
+   },
+   {
+    "n": "AH Scharrel kipdijfiletblokjes",
+    "p": 3.99,
+    "pk": 300.0,
+    "pack": "300 g",
+    "l": "wi589124/ah-scharrel-kipdijfiletblokjes"
+   },
+   {
+    "n": "AH Scharrel kipdijfilet reepjes",
+    "p": 4.99,
+    "pk": 350.0,
+    "pack": "350 g",
+    "l": "wi531832/ah-scharrel-kipdijfilet-reepjes"
+   }
+  ],
+  "eieren": [
+   {
+    "n": "AH Scharreleieren",
+    "p": 3.19,
+    "pk": 12.0,
+    "pack": "12 stuks",
+    "l": "wi588275/ah-scharreleieren"
+   },
+   {
+    "n": "AH Scharreleieren M",
+    "p": 2.49,
+    "pk": 6.0,
+    "pack": "6 stuks",
+    "l": "wi1521/ah-scharreleieren-m"
+   }
+  ],
+  "bloemkool": [
+   {
+    "n": "AH Bloemkool",
+    "p": 1.69,
+    "pk": 1,
+    "pack": "per stuk",
+    "l": "wi4183/ah-bloemkool"
+   }
+  ],
+  "broccoli": [
+   {
+    "n": "AH Broccoli",
+    "p": 1.05,
+    "pk": 1,
+    "pack": "500 g",
+    "l": "wi4177/ah-broccoli"
+   }
+  ],
+  "spinazie": [
+   {
+    "n": "AH Spinazie",
+    "p": 1.15,
+    "pk": 750.0,
+    "pack": "750 g",
+    "l": "wi162711/ah-spinazie"
+   },
+   {
+    "n": "AH Spinazie",
+    "p": 1.99,
+    "pk": 400.0,
+    "pack": "400 g",
+    "l": "wi395960/ah-spinazie"
+   }
+  ],
+  "groentemix": [
+   {
+    "n": "AH Roerbakgroente Hollands",
+    "p": 1.49,
+    "pk": 450.0,
+    "pack": "450 g",
+    "l": "wi582312/ah-roerbakgroente-hollands"
+   },
+   {
+    "n": "AH Roerbakgroente Italiaans",
+    "p": 2.19,
+    "pk": 400.0,
+    "pack": "400 g",
+    "l": "wi41080/ah-roerbakgroente-italiaans"
+   }
+  ],
+  "courgette": [
+   {
+    "n": "AH Courgette",
+    "p": 0.65,
+    "pk": 1,
+    "pack": "per stuk",
+    "l": "wi4164/ah-courgette"
+   }
+  ],
+  "paprika": [
+   {
+    "n": "AH Paprika rood",
+    "p": 0.79,
+    "pk": 1,
+    "pack": "per stuk",
+    "l": "wi4117/ah-paprika-rood"
+   }
+  ],
+  "champignons": [
+   {
+    "n": "AH Witte champignons",
+    "p": 1.69,
+    "pk": 400.0,
+    "pack": "400 g",
+    "l": "wi67842/ah-witte-champignons"
+   },
+   {
+    "n": "AH Witte champignons",
+    "p": 1.09,
+    "pk": 250.0,
+    "pack": "250 g",
+    "l": "wi4169/ah-witte-champignons"
+   }
+  ],
+  "spitskool": [
+   {
+    "n": "AH Spitskool",
+    "p": 1.65,
+    "pk": 1,
+    "pack": "per stuk",
+    "l": "wi239451/ah-spitskool"
+   }
+  ],
+  "kokosmelk": [
+   {
+    "n": "AH Kokosmelk light",
+    "p": 2.39,
+    "pk": 500.0,
+    "pack": "0,5 l",
+    "l": "wi553394/ah-kokosmelk-light"
+   },
+   {
+    "n": "Fairtrade Original Kokosmelk light",
+    "p": 1.29,
+    "pk": 200.0,
+    "pack": "200 ml",
+    "l": "wi577746/fairtrade-original-kokosmelk-light"
+   },
+   {
+    "n": "Fairtrade Original Kokosmelk",
+    "p": 2.59,
+    "pk": 400.0,
+    "pack": "400 ml",
+    "l": "wi164936/fairtrade-original-kokosmelk"
+   }
+  ],
+  "wraps": [
+   {
+    "n": "AH Tortilla naturel wraps medium 8 stuks",
+    "p": 0.95,
+    "pk": 8,
+    "pack": "8 stuks",
+    "l": "wi136836/ah-tortilla-naturel-wraps-medium-8-stuks"
+   },
+   {
+    "n": "AH Tortilla naturel wraps large 12 stuks",
+    "p": 1.79,
+    "pk": 12,
+    "pack": "12 stuks",
+    "l": "wi173410/ah-tortilla-naturel-wraps-large-12-stuks"
+   },
+   {
+    "n": "AH Tortilla naturel wraps large 6 stuks",
+    "p": 0.95,
+    "pk": 6,
+    "pack": "6 stuks",
+    "l": "wi140637/ah-tortilla-naturel-wraps-large-6-stuks"
+   }
+  ],
+  "kaas": [
+   {
+    "n": "De Zaanse Hoeve Mild 30+ geraspt",
+    "p": 2.35,
+    "pk": 200.0,
+    "pack": "200 g",
+    "l": "wi197172/de-zaanse-hoeve-mild-30-geraspt"
+   },
+   {
+    "n": "AH Geraspte kaas speciaal voor pizza",
+    "p": 2.79,
+    "pk": 150.0,
+    "pack": "150 g",
+    "l": "wi197154/ah-geraspte-kaas-speciaal-voor-pizza"
+   }
+  ],
+  "melk": [
+   {
+    "n": "AH Halfvolle melk",
+    "p": 1.79,
+    "pk": 1500.0,
+    "pack": "1,5 l",
+    "l": "wi33693/ah-halfvolle-melk"
+   },
+   {
+    "n": "AH Halfvolle melk",
+    "p": 1.29,
+    "pk": 1000.0,
+    "pack": "1 l",
+    "l": "wi1525/ah-halfvolle-melk"
+   },
+   {
+    "n": "AH Halfvolle melk",
+    "p": 0.89,
+    "pk": 500.0,
+    "pack": "0,5 l",
+    "l": "wi33691/ah-halfvolle-melk"
+   }
+  ],
+  "bloem": [
+   {
+    "n": "AH Tarwebloem",
+    "p": 0.85,
+    "pk": 1000.0,
+    "pack": "1 kg",
+    "l": "wi36783/ah-tarwebloem"
+   }
+  ]
+ }
+}

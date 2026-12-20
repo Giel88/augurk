@@ -1,0 +1,691 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Augurk recepten</title>
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#1F6B3A">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* layout: één kolom, vaste navigatie onderin, sheets schuiven van onder omhoog */
+:root{--bg:#EDF1E7;--surface:#FAFBF6;--ink:#17261C;--muted:#5B6B5F;--line:#D3DCCB;--accent:#1F6B3A;--on-accent:#F4FAF1;--seed:#E4A21B;--danger:#B3382C;
+--display:'Bricolage Grotesque','Segoe UI',system-ui,sans-serif;--body:'Instrument Sans','Segoe UI',system-ui,sans-serif;color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#101A13;--surface:#17241B;--ink:#E6EFE3;--muted:#9DB0A0;--line:#2A3A2F;--accent:#7FD19A;--on-accent:#0E1A12;--seed:#F0B93C;--danger:#F08A7E;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#101A13;--surface:#17241B;--ink:#E6EFE3;--muted:#9DB0A0;--line:#2A3A2F;--accent:#7FD19A;--on-accent:#0E1A12;--seed:#F0B93C;--danger:#F08A7E;color-scheme:dark}
+html,body{margin:0;min-height:100%}
+body{background:var(--bg);color:var(--ink);font:16px/1.45 var(--body);-webkit-tap-highlight-color:transparent}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+*{box-sizing:border-box}
+button,input,textarea,select{font:inherit;color:inherit}
+button{cursor:pointer;border:0;background:none;padding:0}
+:focus-visible{outline:3px solid var(--seed);outline-offset:2px}
+#app{max-width:640px;margin:0 auto;padding:max(16px,env(safe-area-inset-top)) 16px 110px}
+.brand{display:flex;align-items:center;gap:10px;margin:6px 0 14px}
+.brand svg{width:44px;height:22px;flex:none}
+.brand h1{font:800 34px/1 var(--display);letter-spacing:-.03em;margin:0}
+.brand small{margin-left:auto;color:var(--muted);font-size:13px}
+h2{font:800 26px/1.1 var(--display);letter-spacing:-.02em;margin:4px 0 6px;text-wrap:balance}
+h3{font:600 13px/1 var(--body);letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin:22px 0 10px}
+.muted{color:var(--muted)}
+input[type=text],input[type=search],input[type=number],input[type=date],textarea,select{width:100%;background:var(--surface);border:1.5px solid var(--line);border-radius:12px;padding:11px 13px}
+textarea{resize:vertical;min-height:110px;line-height:1.4}
+label{display:block;font-size:13px;font-weight:600;color:var(--muted);margin:14px 0 6px}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:12px 0 4px;scrollbar-width:none}
+.chip{flex:none;padding:7px 14px;border-radius:99px;border:1.5px solid var(--line);background:var(--surface);font-size:14px;font-weight:500}
+.chip[aria-pressed=true]{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+.grid{display:grid;gap:12px;margin-top:14px}
+.card{display:block;width:100%;text-align:left;background:var(--surface);border:1.5px solid var(--line);border-radius:18px;padding:16px 16px 14px}
+.card b{font:700 19px/1.2 var(--display);letter-spacing:-.01em;display:block;text-wrap:balance}
+.card span{display:block;margin-top:6px;font-size:14px;color:var(--muted)}
+.tag{display:inline-block;background:color-mix(in srgb,var(--seed) 28%,transparent);color:var(--ink);border-radius:6px;padding:2px 8px;font-size:12px;font-weight:600;margin-top:8px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border-radius:14px;padding:12px 18px;font-weight:600;background:var(--accent);color:var(--on-accent)}
+.btn.ghost{background:transparent;border:1.5px solid var(--line);color:var(--ink)}
+.btn.danger{color:var(--danger);border:1.5px solid var(--line);background:transparent}
+.btn.sm{padding:8px 13px;font-size:14px;border-radius:11px}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.fab{position:fixed;right:max(16px,calc(50% - 304px));bottom:calc(84px + env(safe-area-inset-bottom));border-radius:99px;padding:15px 22px;box-shadow:0 6px 20px rgba(0,0,0,.22);z-index:5}
+nav{position:fixed;left:0;right:0;bottom:0;background:var(--surface);border-top:1.5px solid var(--line);padding-bottom:env(safe-area-inset-bottom);z-index:6}
+nav div{max-width:640px;margin:0 auto;display:grid;grid-template-columns:repeat(4,1fr)}
+nav button{padding:14px 4px 13px;font-weight:600;font-size:15px;color:var(--muted);position:relative}
+nav button[aria-current=page]{color:var(--accent)}
+nav button[aria-current=page]::before{content:"";position:absolute;top:-1.5px;left:30%;right:30%;height:4px;border-radius:0 0 4px 4px;background:var(--accent)}
+.back{color:var(--accent);font-weight:600;margin:4px 0 10px;display:inline-block}
+.stepper{display:inline-flex;align-items:center;border:1.5px solid var(--line);border-radius:14px;background:var(--surface)}
+.stepper button{width:44px;height:44px;font-size:22px;font-weight:600}
+.stepper output{min-width:34px;text-align:center;font-weight:700}
+.seg{display:inline-flex;border:1.5px solid var(--line);border-radius:12px;overflow:hidden;background:var(--surface)}
+.seg button{padding:9px 12px;font-size:14px;font-weight:500}
+.seg button[aria-pressed=true]{background:var(--accent);color:var(--on-accent)}
+ul.ing{list-style:none;margin:0;padding:0}
+ul.ing li{display:flex;gap:12px;padding:10px 0;border-bottom:1px solid var(--line)}
+ul.ing .q{flex:none;min-width:74px;font-weight:700;font-variant-numeric:tabular-nums}
+ol.steps{margin:0;padding:0;list-style:none;counter-reset:s}
+ol.steps li{counter-increment:s;display:grid;grid-template-columns:34px 1fr;gap:6px;padding:12px 0;border-bottom:1px solid var(--line)}
+ol.steps li::before{content:counter(s);font:800 20px/1.2 var(--display);color:var(--accent)}
+.item{display:flex;align-items:center;gap:12px;padding:12px 4px;border-bottom:1px solid var(--line);width:100%;text-align:left}
+.box{flex:none;width:24px;height:24px;border-radius:8px;border:2px solid var(--accent);display:grid;place-items:center;color:var(--on-accent)}
+.item[aria-checked=true] .box{background:var(--accent)}
+.item[aria-checked=true] .t{text-decoration:line-through;color:var(--muted)}
+.day{background:var(--surface);border:1.5px solid var(--line);border-radius:16px;padding:12px 14px;margin-top:10px}
+.day.today{border-color:var(--accent);box-shadow:inset 4px 0 0 var(--accent)}
+.day h4{margin:0 0 4px;font:700 15px var(--display);text-transform:capitalize}
+.plan{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:6px 0}
+.plan button.n{text-align:left;font-weight:600;flex:1}
+.x{color:var(--muted);font-size:20px;width:36px;height:36px}
+.scrim{position:fixed;inset:0;background:rgba(10,20,13,.5);z-index:20;display:flex;align-items:flex-end;justify-content:center}
+.sheet{background:var(--bg);width:100%;max-width:640px;max-height:92%;overflow:auto;border-radius:22px 22px 0 0;padding:18px 16px calc(24px + env(safe-area-inset-bottom))}
+.cook{position:fixed;inset:0;z-index:30;background:var(--ink);color:var(--bg);display:flex;flex-direction:column;padding:max(18px,env(safe-area-inset-top)) 20px max(18px,env(safe-area-inset-bottom))}
+.cook .top{display:flex;justify-content:space-between;align-items:center;font-weight:600;opacity:.8}
+.cook .big{flex:1;display:flex;flex-direction:column;justify-content:center;gap:18px;overflow:auto}
+.cook .big p{font:600 clamp(24px,6.4vw,34px)/1.25 var(--display);margin:0;text-wrap:pretty}
+.cook .btn{background:var(--seed);color:#1b1500}
+.cook .btn.ghost{background:transparent;color:var(--bg);border-color:rgba(255,255,255,.35)}
+.cook ul{margin:0;padding:0;list-style:none;font-size:18px;line-height:1.7}
+.toast{position:fixed;left:50%;bottom:calc(92px + env(safe-area-inset-bottom));transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:12px;font-weight:600;z-index:40;font-size:14px}
+.sum{background:var(--accent);color:var(--on-accent);border-radius:20px;padding:18px;margin-top:20px}
+.sum.over{background:var(--danger);color:#fff}
+.big2{font:800 40px/1 var(--display);letter-spacing:-.02em}
+.bar{height:8px;border-radius:8px;background:rgba(255,255,255,.3);margin-top:12px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--seed);border-radius:8px}
+.empty{text-align:center;color:var(--muted);padding:40px 12px}
+</style>
+
+<div id="app">
+  <div class="brand">
+    <svg viewBox="0 0 44 22" aria-hidden="true"><rect x="2" y="3" width="40" height="16" rx="8" fill="var(--accent)"/><circle cx="12" cy="8" r="1.5" fill="var(--seed)"/><circle cx="21" cy="14" r="1.5" fill="var(--seed)"/><circle cx="30" cy="8" r="1.5" fill="var(--seed)"/><circle cx="36" cy="13" r="1.5" fill="var(--seed)"/></svg>
+    <h1>augurk</h1>
+    <small id="stat"></small>
+  </div>
+  <main id="main"></main>
+</div>
+<nav aria-label="Hoofdmenu"><div id="nav"></div></nav>
+<div id="sheet"></div>
+<div id="cook"></div>
+<div id="toast"></div>
+
+<script>
+(function(){
+'use strict';
+var KEY='augurk.v1';
+var $=function(s){return document.querySelector(s)};
+var esc=function(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})};
+var uid=function(){return Math.random().toString(36).slice(2,9)};
+var dk=function(d){return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
+
+/* ---------- ingrediënten lezen ---------- */
+var UNITS='kg|gram|gr|g|ml|cl|dl|liter|l|eetlepels?|el|theelepels?|tl|tbsp|tsp|cups?|ounces?|oz|lbs?|pounds?|fl\\.? ?oz|stuks?|teentjes?|blikjes?|snufje|bosjes?|bos|plakken|plakjes?|plak';
+var CANON={gram:'g',gr:'g',liter:'l',eetlepel:'el',eetlepels:'el',tbsp:'el',theelepel:'tl',theelepels:'tl',tsp:'tl',cup:'cup',cups:'cup',ounce:'oz',ounces:'oz',lb:'lb',lbs:'lb',pound:'lb',pounds:'lb',stuk:'stuks',stuks:'stuks'};
+var ING_RE=new RegExp('^([\\d\\u00bd\\u00bc\\u00be\\u2153\\u2154][\\d\\s/.,\\u00bd\\u00bc\\u00be\\u2153\\u2154-]*)?\\s*('+UNITS+')?\\.?\\s+(.+)$','i');
+function parseQty(s){
+  if(!s)return null; s=s.trim(); if(!s)return null;
+  var map={'\u00bd':.5,'\u00bc':.25,'\u00be':.75,'\u2153':1/3,'\u2154':2/3};
+  s=s.replace(/-\s*[\d.,/]+\s*$/,'').trim();
+  var tot=0,ok=false;
+  s.split(/\s+/).forEach(function(p){
+    var m=p.match(/^(\d+)?([\u00bd\u00bc\u00be\u2153\u2154])$/);
+    if(m){tot+=(m[1]?+m[1]:0)+map[m[2]];ok=true;return}
+    if(/^\d+\/\d+$/.test(p)){var a=p.split('/');tot+=a[0]/a[1];ok=true;return}
+    if(/^\d+([.,]\d+)?$/.test(p)){tot+=parseFloat(p.replace(',','.'));ok=true}
+  });
+  return ok?tot:null;
+}
+function parseIng(line){
+  line=line.replace(/^[\s\-\u2022*]+/,'').trim();
+  if(!line)return null;
+  var m=line.match(ING_RE);
+  if(!m)return{q:null,u:'',n:line};
+  var q=parseQty(m[1]),u=(m[2]||'').toLowerCase().replace(/\s+/g,'').replace(/\.$/,'');
+  if(q==null&&u){return{q:null,u:'',n:line}}
+  if(q==null&&!u)return{q:null,u:'',n:line};
+  if(u==='floz'||u==='fl.oz')u='floz';
+  u=CANON[u]||u;
+  return{q:q,u:u,n:m[3].trim()};
+}
+function ingText(i){return (i.q==null?'':fmtQ(i.q)+' ')+(i.u?i.u+' ':'')+i.n}
+
+/* ---------- recept uit tekst ---------- */
+function parseRecipe(text){
+  var out={title:'',servings:4,ings:[],steps:[],notes:''};
+  var jsonld=null;
+  if(/"recipeIngredient"/.test(text)){
+    try{
+      var m=text.match(/[\[{][\s\S]*[\]}]/);
+      var data=JSON.parse(m[0]);
+      var find=function(o){
+        if(!o||typeof o!=='object')return null;
+        if(Array.isArray(o)){for(var k=0;k<o.length;k++){var r=find(o[k]);if(r)return r}return null}
+        if(o.recipeIngredient)return o;
+        if(o['@graph'])return find(o['@graph']);
+        return null;
+      };
+      jsonld=find(data);
+    }catch(e){}
+  }
+  if(jsonld){
+    out.title=String(jsonld.name||'');
+    var y=String(Array.isArray(jsonld.recipeYield)?jsonld.recipeYield[0]:jsonld.recipeYield||'').match(/\d+/);
+    if(y)out.servings=+y[0];
+    out.ings=jsonld.recipeIngredient.map(function(l){return parseIng(String(l))}).filter(Boolean);
+    var steps=[];
+    (function walk(x){
+      if(!x)return;
+      if(typeof x==='string'){x.split(/\n+/).forEach(function(s){if(s.trim())steps.push(s.trim())});return}
+      if(Array.isArray(x)){x.forEach(walk);return}
+      if(x.itemListElement)walk(x.itemListElement);else if(x.text)walk(x.text);
+    })(jsonld.recipeInstructions);
+    out.steps=steps;
+    return out;
+  }
+  var lines=text.replace(/\r/g,'').split('\n').map(function(l){return l.trim()}).filter(Boolean);
+  if(!lines.length)return out;
+  var hIng=/^(ingredi[eë]nten|ingredients|benodigdheden|boodschappen)\s*:?$/i;
+  var hStep=/^(bereiding(swijze)?|stappen|instructies|werkwijze|instructions|method|directions|steps)\s*:?$/i;
+  var hNote=/^(tips?|notities|notes?)\s*:?$/i;
+  var hasHead=lines.some(function(l){return hIng.test(l)||hStep.test(l)});
+  if(lines.length&&!hIng.test(lines[0])&&!hStep.test(lines[0])&&lines[0].length<90){out.title=lines.shift().replace(/^#+\s*/,'')}
+  var sv=text.match(/(\d+)\s*(personen|persoons|porties|portie|servings?|persons?|pers\.?)/i)||text.match(/voor\s+(\d+)/i);
+  if(sv)out.servings=+sv[1];
+  var mode=hasHead?null:'auto',notes=[];
+  lines.forEach(function(l){
+    if(hIng.test(l)){mode='ing';return}
+    if(hStep.test(l)){mode='step';return}
+    if(hNote.test(l)){mode='note';return}
+    if(mode==='ing'){var i=parseIng(l);if(i)out.ings.push(i)}
+    else if(mode==='step'){out.steps.push(l.replace(/^(stap\s*)?\d+[.):]?\s*/i,''))}
+    else if(mode==='note'){notes.push(l)}
+    else if(mode==='auto'){
+      if(/^[\d\u00bd\u00bc\u00be\u2153\u2154\-\u2022*]/.test(l)&&l.length<90&&!/^\d+[.)]\s+[A-Z]/.test(l)){var j=parseIng(l);if(j)out.ings.push(j)}
+      else if(!/^(\d+)\s*(personen|porties|servings)/i.test(l)){out.steps.push(l.replace(/^(stap\s*)?\d+[.):]?\s*/i,''))}
+    }
+  });
+  out.notes=notes.join('\n');
+  return out;
+}
+
+/* ---------- getallen en eenheden ---------- */
+function fmtQ(q){
+  if(q==null)return '';
+  var w=Math.floor(q+1e-9),f=q-w;
+  if(q<20){
+    var fr=[[0,''],[.25,'\u00bc'],[1/3,'\u2153'],[.5,'\u00bd'],[2/3,'\u2154'],[.75,'\u00be'],[1,'']];
+    var best=fr.reduce(function(a,b){return Math.abs(b[0]-f)<Math.abs(a[0]-f)?b:a});
+    if(Math.abs(best[0]-f)<.04){var ww=best[0]===1?w+1:w;return ((ww?String(ww):'')+best[1])||'0'}
+  }
+  return String(Math.round(q*10)/10).replace('.',',');
+}
+function nice(v,u){
+  if(u==='ml'&&v>=1000)return [v/1000,'l'];
+  if(u==='g'&&v>=1000)return [v/1000,'kg'];
+  return [v>=100?Math.round(v/5)*5:Math.round(v),u];
+}
+function conv(q,u,mode){
+  if(mode==='metric'){
+    if(u==='cup')return nice(q*240,'ml');
+    if(u==='oz')return nice(q*28.35,'g');
+    if(u==='lb')return nice(q*453.6,'g');
+    if(u==='floz')return nice(q*29.6,'ml');
+  }
+  if(mode==='us'){
+    if(u==='g')return q>=450?[q/453.6,'lb']:[q/28.35,'oz'];
+    if(u==='kg')return [q*2.2046,'lb'];
+    var k={ml:1,cl:10,dl:100,l:1000}[u];
+    if(k){var ml=q*k;if(ml>=60)return [ml/236.6,'cup'];if(ml>=15)return [ml/14.8,'el'];return [ml/4.93,'tl']}
+  }
+  return [q,u];
+}
+
+/* ---------- opslag ---------- */
+function seed(){
+  var mk=function(t,s,b,ings,steps){return{id:uid(),title:t,servings:s,book:b,ings:ings.map(parseIng),steps:steps,notes:'',src:''}};
+  return{recipes:[
+    mk('Linzensoep met citroen',4,'Voorbeelden',['2 el olijfolie','1 ui','2 teentjes knoflook','250 g rode linzen','1 l bouillon','1 tl komijn','1 citroen'],['Fruit de ui en knoflook zacht in de olie, ongeveer 5 minuten.','Roer de komijn en de linzen erdoor en giet de bouillon erbij.','Laat 20 minuten zachtjes koken tot de linzen uit elkaar vallen.','Pureer de helft en knijp de citroen erboven uit. Proef en breng op smaak met zout.']),
+    mk('Overnight oats',2,'Voorbeelden',['100 g havermout','250 ml melk','2 el chiazaad','1 el honing','1 banaan'],['Meng havermout, melk, chiazaad en honing in een pot.','Zet minstens 8 uur in de koelkast.','Snij de banaan erover vlak voor het eten.'])
+  ],plan:{},list:[],units:'orig',budget:defBudget(),prices:{}};
+}
+function load(){try{var r=localStorage.getItem(KEY);if(r){var d=JSON.parse(r);if(d&&d.recipes){if(!d.budget)d.budget=defBudget();if(!d.budget.p1){d.budget.persons=1;d.budget.p1=true}if(!d.prices)d.prices={};return d}}}catch(e){}return seed()}
+function defBudget(){return{amount:30,persons:1,p1:true,pantry:{basis:true,bouillon:true,kruiden:true,soja:true}}}
+var S=load();
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+var ui={bplan:null,tab:'budget',rid:null,q:'',book:'',srv:4,units:'orig',week:0,sheet:null,cook:null,del:false,confirmClear:false};
+var timer=null,wl=null;
+
+function toast(t){var el=$('#toast');el.innerHTML='<div class="toast" role="status">'+esc(t)+'</div>';clearTimeout(toast.h);toast.h=setTimeout(function(){el.innerHTML=''},2200)}
+function byId(id){return S.recipes.find(function(r){return r.id===id})}
+function addToList(ings,factor,rid){
+  var n=0;
+  ings.forEach(function(i){
+    var q=i.q==null?null:i.q*factor,key=i.n.toLowerCase().trim(),ex=S.list.find(function(x){return x.n.toLowerCase().trim()===key&&x.u===i.u&&!x.done&&(x.q==null)===(q==null)});
+    if(ex&&q!=null)ex.q+=q;else if(!ex)S.list.push({id:uid(),q:q,u:i.u,n:i.n,done:false,rid:rid||''});
+    n++;
+  });
+  save();return n;
+}
+
+/* ---------- budgetmenu: prijzen (schattingen) en recepten voor 2 personen ---------- */
+var PD={
+ pasta:{n:'pasta',pk:500,u:'g',p:.99,pack:'pak 500 g'},
+ rijst:{n:'rijst',pk:1000,u:'g',p:1.99,pack:'pak 1 kg'},
+ aardappelen:{n:'aardappelen',pk:2000,u:'g',p:2.49,pack:'zak 2 kg'},
+ ui:{n:'uien',pk:8,u:'',p:1.19,pack:'net 1 kg'},
+ knoflook:{n:'knoflook',pk:10,u:'teentjes',p:.69,pack:'1 bol'},
+ wortelen:{n:'wortelen',pk:1000,u:'g',p:1.19,pack:'zak 1 kg'},
+ tomatenblokjes:{n:'tomatenblokjes',pk:1,u:'blik',p:.65,pack:'blik 400 g'},
+ kidneybonen:{n:'kidneybonen',pk:1,u:'blik',p:.79,pack:'blik'},
+ kikkererwten:{n:'kikkererwten',pk:1,u:'blik',p:.79,pack:'blik'},
+ mais:{n:'mais',pk:1,u:'blik',p:.75,pack:'blik'},
+ linzen:{n:'rode linzen',pk:500,u:'g',p:1.89,pack:'pak 500 g'},
+ gehakt:{n:'gehakt half om half',pk:500,u:'g',p:3.49,pack:'pak 500 g'},
+ kipfilet:{n:'kipfilet',pk:500,u:'g',p:4.99,pack:'bakje 500 g'},
+ eieren:{n:'eieren',pk:10,u:'',p:2.29,pack:'doos 10'},
+ bloemkool:{n:'bloemkool',pk:1,u:'',p:1.59,pack:'1 stuk'},
+ broccoli:{n:'broccoli',pk:1,u:'',p:1.29,pack:'1 stuk'},
+ spinazie:{n:'spinazie (diepvries)',pk:450,u:'g',p:1.19,pack:'zak 450 g'},
+ groentemix:{n:'roerbakgroente (diepvries)',pk:750,u:'g',p:1.69,pack:'zak 750 g'},
+ courgette:{n:'courgette',pk:1,u:'',p:.79,pack:'1 stuk'},
+ paprika:{n:'paprika',pk:1,u:'',p:.79,pack:'1 stuk'},
+ champignons:{n:'champignons',pk:250,u:'g',p:1.29,pack:'bakje 250 g'},
+ spitskool:{n:'spitskool',pk:1,u:'',p:1.19,pack:'1 stuk'},
+ kokosmelk:{n:'kokosmelk',pk:400,u:'ml',p:1.19,pack:'blik 400 ml'},
+ wraps:{n:'tortilla wraps',pk:6,u:'',p:1.49,pack:'pak 6'},
+ kaas:{n:'geraspte kaas',pk:200,u:'g',p:1.99,pack:'zak 200 g'},
+ melk:{n:'melk',pk:1000,u:'ml',p:1.15,pack:'pak 1 l'},
+ bloem:{n:'bloem',pk:1000,u:'g',p:.99,pack:'pak 1 kg'},
+ tonijn:{n:'tonijn',pk:1,u:'blik',p:1.35,pack:'blik'},
+ basis:{n:'olie, zout en peper',pk:1,u:'',p:4.5,pack:'basis',pantry:'basis'},
+ bouillon:{n:'bouillonblokjes',pk:1,u:'',p:1.09,pack:'doosje',pantry:'bouillon'},
+ kruiden:{n:'kerrie, komijn en paprikapoeder',pk:1,u:'',p:3,pack:'3 potjes',pantry:'kruiden'},
+ soja:{n:'sojasaus',pk:1,u:'',p:1.29,pack:'fles',pantry:'soja'}
+};
+var PANTRY=[['basis','Olie, zout, peper'],['bouillon','Bouillon'],['kruiden','Kerrie en kruiden'],['soja','Sojasaus']];
+var RC=[
+ {t:'Spaghetti met gehaktsaus',tag:'vlees',min:30,i:[['pasta',200],['gehakt',250],['tomatenblokjes',1],['ui',1],['knoflook',2],['basis',1],['kruiden',1]],s:['Bak de gesneden ui en knoflook zacht in olie.','Voeg het gehakt toe en bak het rul.','Roer de tomatenblokjes erdoor en laat 15 minuten pruttelen met zout, peper en kruiden.','Kook intussen de pasta en meng alles.']},
+ {t:'Rode linzencurry met rijst',tag:'vega',min:30,i:[['linzen',150],['kokosmelk',200],['ui',1],['knoflook',2],['rijst',150],['basis',1],['kruiden',1]],s:['Bak de ui en knoflook met de kerrie in olie.','Voeg de linzen, de kokosmelk en 300 ml water toe.','Laat 20 minuten zachtjes koken tot de linzen zacht zijn.','Serveer met de gekookte rijst.']},
+ {t:'Chili sin carne met rijst',tag:'vega',min:35,i:[['kidneybonen',1],['tomatenblokjes',1],['mais',1],['paprika',1],['ui',1],['rijst',150],['basis',1],['kruiden',1]],s:['Bak ui en paprika in olie met komijn en paprikapoeder.','Voeg bonen, mais en tomatenblokjes toe.','Laat 20 minuten pruttelen en breng op smaak.','Serveer met rijst.']},
+ {t:'Roerbakei met rijst',tag:'ei',min:20,i:[['eieren',4],['rijst',150],['groentemix',300],['ui',1],['soja',1],['basis',1]],s:['Kook de rijst.','Roerbak de ui en de groente in olie.','Schuif de groente opzij en maak roerei in de pan.','Meng alles met rijst en sojasaus.']},
+ {t:'Pasta met broccoli en knoflook',tag:'vega',min:20,i:[['pasta',200],['broccoli',1],['knoflook',3],['kaas',40],['basis',1]],s:['Kook de pasta en gooi de broccoliroosjes de laatste 4 minuten mee.','Bak de knoflook kort in olie.','Meng pasta en broccoli met de knoflook.','Strooi de kaas erover.']},
+ {t:'Bloemkool-aardappelschotel',tag:'vega',min:45,i:[['aardappelen',600],['bloemkool',1],['kaas',80],['melk',150],['bloem',20],['basis',1]],s:['Kook de aardappelen in plakjes en de bloemkool in roosjes beide bijna gaar.','Maak een saus van bloem, olie en melk met zout en peper.','Schep alles in een schaal, giet de saus erover en strooi de kaas erop.','Bak 20 minuten in de oven op 200 graden.']},
+ {t:'Wraps met kip en paprika',tag:'vlees',min:25,i:[['kipfilet',250],['wraps',4],['paprika',1],['ui',1],['kaas',40],['basis',1],['kruiden',1]],s:['Snijd de kip in reepjes en bak met paprikapoeder en komijn gaar.','Bak de ui en paprika mee.','Verwarm de wraps.','Vul ze met kip, groente en kaas.']},
+ {t:'Spinazie met ei en aardappel',tag:'ei',min:30,i:[['aardappelen',600],['spinazie',300],['eieren',4],['basis',1]],s:['Kook de aardappelen gaar.','Verwarm de spinazie in een pan met een beetje olie en peper.','Bak of kook de eieren.','Serveer alles samen.']},
+ {t:'Kikkererwtencurry met rijst',tag:'vega',min:30,i:[['kikkererwten',1],['tomatenblokjes',1],['ui',1],['knoflook',2],['rijst',150],['basis',1],['kruiden',1]],s:['Bak ui en knoflook met kerrie in olie.','Voeg kikkererwten en tomatenblokjes toe.','Laat 15 minuten pruttelen.','Serveer met rijst.']},
+ {t:'Tonijnpasta met tomaat',tag:'vis',min:25,i:[['pasta',200],['tonijn',1],['tomatenblokjes',1],['ui',1],['knoflook',2],['basis',1]],s:['Bak ui en knoflook in olie.','Voeg de tomatenblokjes toe en laat 10 minuten pruttelen.','Roer de uitgelekte tonijn erdoor.','Meng met de gekookte pasta.']},
+ {t:'Linzensoep met wortel',tag:'vega',min:35,i:[['linzen',150],['wortelen',300],['ui',1],['aardappelen',200],['bouillon',1],['basis',1]],s:['Bak de ui in olie.','Voeg wortel, aardappel in blokjes, linzen, bouillon en 1 liter water toe.','Kook 25 minuten zacht.','Pureer een deel en breng op smaak.']},
+ {t:'Spaanse aardappelomelet',tag:'ei',min:30,i:[['eieren',5],['aardappelen',500],['ui',1],['kaas',30],['basis',1]],s:['Bak aardappelplakjes en ui in olie zacht.','Klop de eieren los met zout en peper.','Giet over de aardappel en laat stollen op laag vuur.','Strooi de kaas erover en keer eventueel om.']},
+ {t:'Kip met rijst en roerbakgroente',tag:'vlees',min:25,i:[['kipfilet',250],['rijst',150],['groentemix',300],['ui',1],['knoflook',2],['soja',1],['basis',1]],s:['Kook de rijst.','Bak de kip in stukjes gaar.','Roerbak ui, knoflook en groente mee.','Breng op smaak met sojasaus.']},
+ {t:'Gehaktballen met aardappel en wortel',tag:'vlees',min:40,i:[['gehakt',250],['aardappelen',600],['wortelen',300],['ui',1],['eieren',1],['basis',1]],s:['Kook de aardappelen en wortels.','Meng gehakt, fijne ui, ei, zout en peper en rol er ballen van.','Bak de ballen rondom bruin en gaar.','Stamp de groenten of serveer los.']},
+ {t:'Pasta met courgette en champignons',tag:'vega',min:25,i:[['pasta',200],['courgette',1],['champignons',250],['knoflook',2],['kaas',40],['basis',1]],s:['Kook de pasta.','Bak champignons, courgette en knoflook in olie.','Meng met de pasta.','Strooi de kaas erover.']},
+ {t:'Rijstschotel met bonen en mais',tag:'vega',min:30,i:[['rijst',150],['kidneybonen',1],['mais',1],['paprika',1],['ui',1],['kaas',40],['basis',1]],s:['Kook de rijst.','Bak ui en paprika, voeg bonen en mais toe.','Meng met de rijst in een schaal.','Strooi de kaas erover en bak 10 minuten in de oven.']},
+ {t:'Stamppot spitskool',tag:'vlees',min:35,i:[['aardappelen',700],['spitskool',1],['gehakt',250],['melk',100],['basis',1]],s:['Kook de aardappelen gaar.','Bak het gehakt rul met zout en peper.','Voeg de gesneden spitskool kort mee.','Stamp alles met de melk tot een stamppot.']},
+ {t:'Hartige pannenkoeken met kaas',tag:'ei',min:30,i:[['bloem',150],['eieren',2],['melk',300],['kaas',60],['ui',1],['basis',1]],s:['Klop bloem, eieren, melk en een snufje zout tot een glad beslag.','Bak dunne pannenkoeken in olie.','Beleg met kaas en gebakken ui.','Vouw dicht en laat de kaas smelten.']},
+ {t:'Bloemkoolcurry met aardappel',tag:'vega',min:35,i:[['bloemkool',1],['aardappelen',400],['kokosmelk',200],['ui',1],['knoflook',2],['basis',1],['kruiden',1]],s:['Bak ui en knoflook met kerrie in olie.','Voeg aardappelblokjes, bloemkoolroosjes en kokosmelk toe.','Voeg een bodempje water toe en laat 20 minuten zacht koken.','Breng op smaak met zout en peper.']},
+ {t:'Tomatensoep met pasta',tag:'vega',min:25,i:[['tomatenblokjes',2],['ui',1],['pasta',100],['wortelen',150],['bouillon',1],['basis',1]],s:['Bak ui en wortel in olie.','Voeg tomatenblokjes, bouillon en 600 ml water toe.','Kook 10 minuten, pureer glad.','Kook de pasta apart en doe die in de soep.']}
+];
+function eur(x){return '\u20ac '+x.toFixed(2).replace('.',',')}
+var PRICES=null;
+function optsFor(k){
+  var d=PD[k];
+  if(S.prices&&S.prices[k]&&typeof S.prices[k]==='object')return [S.prices[k]];
+  if(PRICES&&PRICES.items&&PRICES.items[k])return PRICES.items[k];
+  return [{n:d.n,p:d.p,pk:d.pk,pack:d.pack,est:true}];
+}
+function planCost(slots,persons,pantry){
+  var need={};
+  slots.forEach(function(ri){RC[ri].i.forEach(function(a){var d=PD[a[0]];if(d.pantry)need[a[0]]=1;else need[a[0]]=(need[a[0]]||0)+a[1]*persons/2})});
+  var items=[],total=0;
+  Object.keys(need).forEach(function(k){
+    var d=PD[k];if(d.pantry&&pantry[d.pantry])return;
+    var best=null;
+    optsFor(k).forEach(function(o){var pk=Math.max(1,Math.ceil(need[k]/o.pk-1e-9)),c=pk*o.p;if(!best||c<best.cost-1e-9||(Math.abs(c-best.cost)<1e-9&&pk<best.packs))best={packs:pk,cost:c,o:o}});
+    total+=best.cost;
+    items.push({key:k,name:best.o.n,pack:best.o.pack,packs:best.packs,cost:best.cost,est:!!(best.o.est||d.pantry)});
+  });
+  return{total:total,items:items};
+}
+function planScore(slots,budget,persons,pantry,mode){
+  var c=planCost(slots,persons,pantry).total,cnt={},pen=0,meat=0,tags={};
+  slots.forEach(function(ri,i){cnt[ri]=(cnt[ri]||0)+1;if(RC[ri].tag==='vlees')meat++;tags[RC[ri].tag]=1;if(i&&slots[i-1]===ri)pen+=40});
+  Object.keys(cnt).forEach(function(k){if(cnt[k]>2)pen+=500*(cnt[k]-2)});
+  if(meat>3)pen+=200*(meat-3);
+  if(mode==='cheap')return c+pen;
+  if(c>budget)return 1000+c*10+pen;
+  return pen-(Object.keys(cnt).length*10+Object.keys(tags).length*3)+c*.5;
+}
+function searchPlan(budget,persons,pantry,mode){
+  var best=null,bs=1e12,n=RC.length;
+  for(var r=0;r<8;r++){
+    var cur=[];for(var i=0;i<7;i++)cur.push(Math.floor(Math.random()*n));
+    var cs=planScore(cur,budget,persons,pantry,mode);
+    for(var it=0;it<2500;it++){
+      var nx=cur.slice();nx[Math.floor(Math.random()*7)]=Math.floor(Math.random()*n);
+      var ns=planScore(nx,budget,persons,pantry,mode),T=2*(1-it/2500)+.01;
+      if(ns<cs||Math.random()<Math.exp((cs-ns)/T)){cur=nx;cs=ns}
+      if(cs<bs){bs=cs;best=cur.slice()}
+    }
+  }
+  return best;
+}
+function makePlan(){
+  var b=S.budget,budget=b.amount,persons=b.persons;
+  var slots=searchPlan(budget,persons,b.pantry,'feasible'),pc=planCost(slots,persons,b.pantry),over=false;
+  if(pc.total>budget){slots=searchPlan(budget,persons,b.pantry,'cheap');pc=planCost(slots,persons,b.pantry);over=pc.total>budget}
+  pc.items.sort(function(x,y){return y.cost-x.cost});
+  ui.bplan={slots:slots,cost:pc.total,items:pc.items,over:over,budget:budget,persons:persons,applied:false};
+}
+function amtText(a,persons){
+  var d=PD[a[0]];if(d.pantry)return null;
+  var q=a[1]*persons/2,u=d.u;
+  return fmtQ(q)+(u?' '+u:'')+' '+d.n;
+}
+function priceNote(){
+  if(PRICES&&PRICES.updated){var d=new Date(PRICES.updated);return 'AH-prijzen van '+d.toLocaleDateString('nl-NL',{day:'numeric',month:'long',year:'numeric'})+' ('+esc(PRICES.source||'Checkjebon')+'). Producten zonder AH-prijs staan als schatting aangemerkt.'}
+  return 'Er zijn geen actuele prijzen geladen, dus alle prijzen zijn schattingen.';
+}
+function viewBudget(){
+  var b=S.budget,p=ui.bplan;
+  var h='<h2>Weekmenu op budget</h2><p class="muted" style="margin:0">Geef je weekbudget. De app kiest 7 avondgerechten en rekent uit wat je moet kopen.</p>'
+   +'<div class="row" style="flex-wrap:nowrap;gap:12px"><div style="flex:1"><label for="b-amt">Budget in euro</label><input type="text" inputmode="decimal" id="b-amt" value="'+esc(String(b.amount).replace('.',','))+'"></div><div style="flex:1"><label for="b-pers">Personen</label><input type="text" inputmode="numeric" id="b-pers" value="'+b.persons+'"></div></div>'
+   +'<label>Dit heb ik al in huis</label><div class="chips" style="flex-wrap:wrap;overflow:visible;padding-top:0">'+PANTRY.map(function(x){return '<button class="chip" data-act="bpantry" data-v="'+x[0]+'" aria-pressed="'+!!b.pantry[x[0]]+'">'+x[1]+'</button>'}).join('')+'</div>'
+   +'<p class="muted" style="font-size:13px;margin:12px 0 0">'+priceNote()+'</p>'
+   +'<div class="row" style="margin-top:14px"><button class="btn" data-act="bmake">'+(p?'Maak een ander menu':'Maak weekmenu')+'</button><button class="btn ghost" data-act="bprices">Prijzen aanpassen</button></div>';
+  if(!p)return h+'';
+  var pct=Math.min(100,Math.round(p.cost/Math.max(p.budget,1)*100));
+  h+='<div class="sum'+(p.over?' over':'')+'"><div class="big2">'+eur(p.cost)+'</div><div>van '+eur(p.budget)+' voor '+p.persons+' '+(p.persons===1?'persoon':'personen')+'</div><div class="bar"><i style="width:'+pct+'%"></i></div>'
+   +'<p style="margin:10px 0 0">'+(p.over?'Dit past niet in je budget. Dit is het goedkoopste menu dat ik kan maken. Je hebt ongeveer '+eur(p.cost)+' nodig.':'Je houdt ongeveer '+eur(p.budget-p.cost)+' over.')+'</p></div>';
+  h+='<h3>Avondeten</h3>';
+  var today=new Date();today.setHours(12,0,0,0);
+  p.slots.forEach(function(ri,i){
+    var d=new Date(today);d.setDate(d.getDate()+i);
+    var r=RC[ri];
+    h+='<button class="card" style="margin-top:10px" data-act="bview" data-i="'+i+'"><span style="margin:0;font-size:13px;text-transform:capitalize">'+d.toLocaleDateString('nl-NL',{weekday:'long',day:'numeric',month:'short'})+' &middot; '+r.min+' min</span><b>'+esc(r.t)+'</b></button>';
+  });
+  h+='<h3>Boodschappen</h3>'+p.items.map(function(it){return '<div class="item" style="cursor:default"><span class="t" style="flex:1">'+it.packs+' &times; '+esc(it.name)+' <span class="muted">('+esc(it.pack)+')'+(it.est?' &middot; schatting':'')+'</span></span><b>'+eur(it.cost)+'</b></div>'}).join('')
+   +'<div class="item" style="cursor:default"><span class="t" style="flex:1"><b>Totaal</b></span><b>'+eur(p.cost)+'</b></div>'
+   +'<div class="row" style="margin-top:18px"><button class="btn" data-act="bapply"'+(p.applied?' disabled style="opacity:.5"':'')+'>'+(p.applied?'In planner en op lijst':'Gebruik dit menu')+'</button></div>'
+   +'<p class="muted" style="font-size:13px;margin-top:14px">Je koopt hele verpakkingen, dus restjes tellen mee. Prijzen kunnen per winkel en door bonus afwijken.</p>';
+  return h;
+}
+function applyPlan(){
+  var p=ui.bplan,today=new Date();today.setHours(12,0,0,0);
+  p.slots.forEach(function(ri,i){
+    var r=RC[ri],ex=S.recipes.find(function(x){return x.title===r.t&&x.book==='Budgetweek'&&x.servings===p.persons});
+    if(!ex){
+      ex={id:uid(),title:r.t,servings:p.persons,book:'Budgetweek',notes:'',src:'',steps:r.s.slice(),
+        ings:r.i.filter(function(a){return !PD[a[0]].pantry}).map(function(a){var d=PD[a[0]];return{q:a[1]*p.persons/2,u:d.u==='blik'?'blik':d.u,n:d.n}})};
+      S.recipes.unshift(ex);
+    }
+    var x=new Date(today);x.setDate(x.getDate()+i);var k=dk(x);
+    (S.plan[k]=S.plan[k]||[]).push(ex.id);
+  });
+  p.items.forEach(function(it){S.list.push({id:uid(),q:null,u:'',n:it.name,t:it.packs+' \u00d7 '+it.name+' ('+it.pack+')',p:it.cost,done:false,rid:''})});
+  p.applied=true;ui.week=0;save();
+}
+
+/* ---------- weergave ---------- */
+function render(){
+  var open=S.list.filter(function(i){return !i.done}).length;
+  $('#nav').innerHTML=[['budget','Budget'],['recipes','Recepten'],['plan','Planner'],['list','Lijst'+(open?' ('+open+')':'')]].map(function(t){return '<button data-act="tab" data-v="'+t[0]+'"'+(ui.tab===t[0]?' aria-current="page"':'')+'>'+t[1]+'</button>'}).join('');
+  $('#stat').textContent=S.recipes.length+' recepten';
+  var m=$('#main');
+  if(ui.tab==='budget')m.innerHTML=viewBudget();
+  else if(ui.tab==='recipes')m.innerHTML=ui.rid&&byId(ui.rid)?viewDetail(byId(ui.rid)):viewRecipes();
+  else if(ui.tab==='plan')m.innerHTML=viewPlan();
+  else m.innerHTML=viewList();
+  renderSheet();renderCook();
+}
+function viewRecipes(){
+  var books=[];S.recipes.forEach(function(r){if(r.book&&books.indexOf(r.book)<0)books.push(r.book)});
+  return '<input type="search" id="q" placeholder="Zoek op naam of ingrediënt" value="'+esc(ui.q)+'" aria-label="Zoeken">'
+   +'<div class="chips" role="group" aria-label="Kookboeken"><button class="chip" data-act="book" data-v="" aria-pressed="'+(!ui.book)+'">Alles</button>'
+   +books.map(function(b){return '<button class="chip" data-act="book" data-v="'+esc(b)+'" aria-pressed="'+(ui.book===b)+'">'+esc(b)+'</button>'}).join('')+'</div>'
+   +'<div class="grid" id="rlist">'+recipeCards()+'</div>'
+   +'<div class="row" style="margin-top:22px"><button class="btn ghost sm" data-act="backup">Back-up en herstel</button></div>'
+   +'<button class="btn fab" data-act="new">+ Recept</button>';
+}
+function recipeCards(){
+  var q=ui.q.toLowerCase();
+  var list=S.recipes.filter(function(r){return (!ui.book||r.book===ui.book)&&(!q||(r.title+' '+r.ings.map(function(i){return i.n}).join(' ')).toLowerCase().indexOf(q)>=0)});
+  if(!list.length)return '<div class="empty">Geen recepten gevonden. Tik op + Recept om er een toe te voegen.</div>';
+  return list.map(function(r){return '<button class="card" data-act="open" data-id="'+r.id+'"><b>'+esc(r.title)+'</b><span>'+r.servings+' porties &middot; '+r.ings.length+' ingrediënten &middot; '+r.steps.length+' stappen</span>'+(r.book?'<i class="tag" style="font-style:normal">'+esc(r.book)+'</i>':'')+'</button>'}).join('');
+}
+function viewDetail(r){
+  var f=ui.srv/(r.servings||1);
+  var ings=r.ings.map(function(i){
+    var q=i.q==null?null:i.q*f,u=i.u;
+    if(q!=null&&ui.units!=='orig'){var c=conv(q,u,ui.units);q=c[0];u=c[1]}
+    return '<li><span class="q">'+esc((q==null?'':fmtQ(q))+(u?' '+u:''))+'</span><span>'+esc(i.n)+'</span></li>';
+  }).join('');
+  var steps=r.steps.map(function(s){return '<li><span>'+esc(s)+'</span></li>'}).join('');
+  return '<button class="back" data-act="back">&larr; Recepten</button>'
+   +'<h2>'+esc(r.title)+'</h2>'
+   +'<p class="muted" style="margin:0">'+(r.book?esc(r.book)+' &middot; ':'')+'Origineel voor '+r.servings+' porties</p>'
+   +'<div class="row" style="margin-top:16px"><div class="stepper"><button data-act="srv" data-v="-1" aria-label="Minder porties">&minus;</button><output aria-live="polite">'+ui.srv+'</output><button data-act="srv" data-v="1" aria-label="Meer porties">+</button></div><span class="muted">porties</span></div>'
+   +'<div class="row" style="margin-top:12px"><div class="seg" role="group" aria-label="Eenheden">'
+   +[['orig','Zoals geschreven'],['metric','Metrisch'],['us','Amerikaans']].map(function(u){return '<button data-act="units" data-v="'+u[0]+'" aria-pressed="'+(ui.units===u[0])+'">'+u[1]+'</button>'}).join('')+'</div></div>'
+   +'<div class="row" style="margin-top:16px"><button class="btn" data-act="cook" data-id="'+r.id+'">Kookmodus</button><button class="btn ghost" data-act="tolist" data-id="'+r.id+'">Op de lijst</button><button class="btn ghost" data-act="planrec" data-id="'+r.id+'">Inplannen</button></div>'
+   +'<h3>Ingrediënten</h3>'+(ings?'<ul class="ing">'+ings+'</ul>':'<p class="muted">Nog geen ingrediënten.</p>')
+   +'<h3>Bereiding</h3>'+(steps?'<ol class="steps">'+steps+'</ol>':'<p class="muted">Nog geen stappen.</p>')
+   +(r.notes?'<h3>Notities</h3><p style="white-space:pre-wrap">'+esc(r.notes)+'</p>':'')
+   +'<div class="row" style="margin-top:28px"><button class="btn ghost sm" data-act="edit" data-id="'+r.id+'">Bewerken</button><button class="btn danger sm" data-act="del" data-id="'+r.id+'">'+(ui.del?'Zeker weten? Tik nogmaals':'Verwijderen')+'</button></div>';
+}
+function weekStart(off){var d=new Date();d.setHours(12,0,0,0);var wd=(d.getDay()+6)%7;d.setDate(d.getDate()-wd+7*off);return d}
+function viewPlan(){
+  var s=weekStart(ui.week),today=dk(new Date()),html='',e=new Date(s);e.setDate(e.getDate()+6);
+  var fmt=function(d,o){return d.toLocaleDateString('nl-NL',o)};
+  html+='<div class="row" style="justify-content:space-between"><button class="btn ghost sm" data-act="wk" data-v="-1">&larr; Vorige</button><b>'+fmt(s,{day:'numeric',month:'short'})+' t/m '+fmt(e,{day:'numeric',month:'short'})+'</b><button class="btn ghost sm" data-act="wk" data-v="1">Volgende &rarr;</button></div>';
+  for(var i=0;i<7;i++){
+    var d=new Date(s);d.setDate(d.getDate()+i);var k=dk(d);
+    var items=(S.plan[k]||[]).map(function(id,ix){var r=byId(id);return r?'<div class="plan"><button class="n" data-act="open" data-id="'+r.id+'" data-go="1">'+esc(r.title)+'</button><button class="x" data-act="unplan" data-d="'+k+'" data-ix="'+ix+'" aria-label="Verwijder '+esc(r.title)+' uit planning">&times;</button></div>':''}).join('');
+    html+='<div class="day'+(k===today?' today':'')+'"><h4>'+fmt(d,{weekday:'long',day:'numeric',month:'long'})+'</h4>'+items+'<button class="btn ghost sm" data-act="pick" data-d="'+k+'">+ Recept</button></div>';
+  }
+  html+='<div class="row" style="margin-top:20px"><button class="btn" data-act="weeklist">Hele week op de lijst</button></div>';
+  return html;
+}
+function viewList(){
+  var open=S.list.filter(function(i){return !i.done}),done=S.list.filter(function(i){return i.done});
+  var row=function(i){return '<button class="item" role="checkbox" aria-checked="'+i.done+'" data-act="tick" data-id="'+i.id+'"><span class="box" aria-hidden="true">'+(i.done?'&#10003;':'')+'</span><span class="t" style="flex:1">'+esc(i.t||ingText(i))+'</span>'+(i.p!=null?'<b>'+eur(i.p)+'</b>':'')+'</button>'};
+  var tot=open.reduce(function(a,i){return a+(i.p||0)},0);
+  return '<h2>Boodschappen</h2>'+(tot?'<p class="muted" style="margin:0">Geschat totaal van wat nog moet: <b>'+eur(tot)+'</b></p>':'')
+   +'<form id="addform" class="row" style="flex-wrap:nowrap;margin:10px 0"><input type="text" id="additem" placeholder="Bijvoorbeeld 2 uien" aria-label="Nieuw artikel" autocomplete="off"><button class="btn" type="submit">Voeg toe</button></form>'
+   +(open.length?open.map(row).join(''):'<div class="empty">De lijst is leeg. Zet ingrediënten vanuit een recept op de lijst.</div>')
+   +(done.length?'<h3>Afgevinkt</h3>'+done.map(row).join(''):'')
+   +'<div class="row" style="margin-top:20px">'
+   +(S.list.length?'<button class="btn ghost sm" data-act="copylist">Kopieer lijst</button>':'')
+   +(done.length?'<button class="btn ghost sm" data-act="cleardone">Verwijder afgevinkt</button>':'')
+   +(S.list.length?'<button class="btn danger sm" data-act="clearall">'+(ui.confirmClear?'Zeker weten? Tik nogmaals':'Alles leegmaken')+'</button>':'')+'</div>';
+}
+
+/* ---------- sheets ---------- */
+function renderSheet(){
+  var s=ui.sheet,el=$('#sheet');
+  if(!s){el.innerHTML='';return}
+  var body='';
+  if(s.type==='edit'){
+    var r=s.r;
+    body='<h2>'+(s.isNew?'Nieuw recept':'Recept bewerken')+'</h2>'
+    +(s.isNew?'<label for="e-paste">Plak hier een recept (tekst of JSON-LD van een receptpagina)</label><textarea id="e-paste" placeholder="Titel&#10;Ingrediënten&#10;200 g bloem&#10;2 eieren&#10;Bereiding&#10;1. Meng alles...">'+esc(s.paste||'')+'</textarea><div class="row" style="margin-top:8px"><button class="btn sm" data-act="parse">Lees recept in</button><span class="muted" style="font-size:13px">Vult de velden hieronder in.</span></div>':'')
+    +'<label for="e-title">Naam</label><input type="text" id="e-title" value="'+esc(r.title)+'">'
+    +'<div class="row" style="flex-wrap:nowrap;gap:12px"><div style="flex:1"><label for="e-srv">Porties</label><input type="number" id="e-srv" min="1" max="99" value="'+r.servings+'"></div><div style="flex:2"><label for="e-book">Kookboek</label><input type="text" id="e-book" list="books" value="'+esc(r.book||'')+'"><datalist id="books">'+[].concat(S.recipes.map(function(x){return x.book}).filter(function(b,i,a){return b&&a.indexOf(b)===i})).map(function(b){return '<option value="'+esc(b)+'">'}).join('')+'</datalist></div></div>'
+    +'<label for="e-ings">Ingrediënten (één per regel)</label><textarea id="e-ings">'+esc(r.ings.map(ingText).join('\n'))+'</textarea>'
+    +'<label for="e-steps">Stappen (één per regel)</label><textarea id="e-steps">'+esc(r.steps.join('\n'))+'</textarea>'
+    +'<label for="e-notes">Notities</label><textarea id="e-notes" style="min-height:70px">'+esc(r.notes||'')+'</textarea>'
+    +'<div class="row" style="margin-top:18px"><button class="btn" data-act="save">Bewaar</button><button class="btn ghost" data-act="close">Annuleer</button></div>';
+  }else if(s.type==='plan'){
+    body='<h2>Inplannen</h2><p class="muted" style="margin:0">'+esc(byId(s.rid).title)+'</p><label for="p-date">Datum</label><input type="date" id="p-date" value="'+dk(new Date())+'"><div class="row" style="margin-top:18px"><button class="btn" data-act="planok" data-id="'+s.rid+'">Plan in</button><button class="btn ghost" data-act="close">Annuleer</button></div>';
+  }else if(s.type==='pick'){
+    body='<h2>Kies een recept</h2>'+(S.recipes.length?S.recipes.map(function(r){return '<button class="card" style="margin-top:10px" data-act="planadd" data-id="'+r.id+'" data-d="'+s.d+'"><b>'+esc(r.title)+'</b></button>'}).join(''):'<p class="muted">Nog geen recepten.</p>')+'<div class="row" style="margin-top:16px"><button class="btn ghost" data-act="close">Sluit</button></div>';
+  }else if(s.type==='prices'){
+    body='<h2>Prijzen aanpassen</h2><p class="muted" style="margin:0 0 6px">Zet hier de prijs die je in de AH-app ziet, inclusief bonus. Het menu rekent hiermee opnieuw.</p>'+Object.keys(PD).filter(function(k){return !PD[k].pantry}).map(function(k){var o=optsFor(k)[0];return '<div class="row" style="flex-wrap:nowrap;justify-content:space-between;padding:6px 0;border-bottom:1px solid var(--line)"><label for="pr-'+k+'" style="margin:0;flex:1;font-weight:500;color:var(--ink)">'+esc(o.n)+' <span class="muted">('+esc(o.pack)+')</span></label><input type="text" inputmode="decimal" id="pr-'+k+'" value="'+esc(o.p.toFixed(2).replace('.',','))+'" style="width:84px;text-align:right"></div>'}).join('')+'<div class="row" style="margin-top:18px"><button class="btn" data-act="pdone">Klaar</button><button class="btn ghost" data-act="preset">Standaardprijzen</button></div>';
+  }else if(s.type==='brecipe'){
+    var rc=RC[s.ri],pp=ui.bplan?ui.bplan.persons:2;
+    body='<h2>'+esc(rc.t)+'</h2><p class="muted" style="margin:0">'+pp+' '+(pp===1?'persoon':'personen')+' &middot; '+rc.min+' minuten</p><h3>Ingrediënten</h3><ul class="ing">'+rc.i.map(function(a){var t=amtText(a,pp);return t?'<li><span>'+esc(t)+'</span></li>':''}).join('')+'</ul><h3>Bereiding</h3><ol class="steps">'+rc.s.map(function(x){return '<li><span>'+esc(x)+'</span></li>'}).join('')+'</ol><div class="row" style="margin-top:18px"><button class="btn ghost" data-act="close">Sluit</button></div>';
+  }else if(s.type==='backup'){
+    body='<h2>Back-up en herstel</h2><p class="muted">Je recepten staan alleen in deze browser. Kopieer de tekst hieronder en bewaar die ergens veilig. Om te herstellen plak je een eerdere back-up in het vak en tik je op Herstel.</p><textarea id="b-text" style="min-height:160px;font-size:12px">'+esc(JSON.stringify(S))+'</textarea><div class="row" style="margin-top:14px"><button class="btn" data-act="bcopy">Kopieer</button><button class="btn ghost" data-act="brestore">Herstel</button><button class="btn ghost" data-act="close">Sluit</button></div>';
+  }
+  el.innerHTML='<div class="scrim" data-act="scrim"><div class="sheet" role="dialog" aria-modal="true">'+body+'</div></div>';
+}
+
+/* ---------- kookmodus ---------- */
+function stepTimer(txt){
+  var m=txt.match(/(\d+)(?:\s*[-\u2013]\s*(\d+))?\s*(minuten|minuut|min\.?|minutes?|uur|hours?)/i);
+  if(!m)return null;
+  var n=+(m[2]||m[1]),hr=/uur|hour/i.test(m[3]);
+  return{sec:n*(hr?3600:60),label:n+(hr?' uur':' min')};
+}
+function renderCook(){
+  var c=ui.cook,el=$('#cook');
+  if(!c){el.innerHTML='';return}
+  var r=byId(c.rid);if(!r){ui.cook=null;el.innerHTML='';return}
+  var st=r.steps[c.step]||'',tm=stepTimer(st);
+  var f=ui.srv/(r.servings||1);
+  var body;
+  if(c.ing){body='<ul>'+r.ings.map(function(i){var q=i.q==null?null:i.q*f;return '<li>'+esc((q==null?'':fmtQ(q)+' ')+(i.u?i.u+' ':'')+i.n)+'</li>'}).join('')+'</ul>'}
+  else{body='<p>'+esc(st||'Dit recept heeft nog geen stappen.')+'</p>'+(tm?'<div><button class="btn" data-act="timer" data-sec="'+tm.sec+'">Timer '+esc(tm.label)+'</button> <span id="tmr" style="font:800 28px var(--display);margin-left:10px"></span></div>':'')}
+  el.innerHTML='<div class="cook" role="dialog" aria-modal="true" aria-label="Kookmodus"><div class="top"><span>Stap '+(r.steps.length?c.step+1:0)+' van '+r.steps.length+'</span><button class="btn ghost sm" data-act="cookclose">Stop</button></div><div class="big">'+body+'</div><div class="row" style="justify-content:space-between;flex-wrap:nowrap"><button class="btn ghost" data-act="cstep" data-v="-1"'+(c.step<=0?' disabled style="opacity:.4"':'')+'>Vorige</button><button class="btn ghost" data-act="cing">'+(c.ing?'Stappen':'Ingrediënten')+'</button><button class="btn" data-act="cstep" data-v="1"'+(c.step>=r.steps.length-1?' disabled style="opacity:.4"':'')+'>Volgende</button></div></div>';
+  tickTimer();
+}
+function tickTimer(){
+  var t=$('#tmr');if(!t||!timer)return;
+  var left=Math.max(0,Math.round((timer-Date.now())/1000));
+  t.textContent=left?Math.floor(left/60)+':'+String(left%60).padStart(2,'0'):'Klaar!';
+}
+setInterval(function(){
+  if(!timer)return;
+  tickTimer();
+  if(Date.now()>=timer){timer=null;try{navigator.vibrate&&navigator.vibrate([300,150,300,150,300])}catch(e){}toast('Timer is klaar')}
+},1000);
+function lockOn(){try{if(navigator.wakeLock)navigator.wakeLock.request('screen').then(function(l){wl=l}).catch(function(){})}catch(e){}}
+function lockOff(){try{if(wl){wl.release();wl=null}}catch(e){}}
+
+/* ---------- acties ---------- */
+function openRecipe(id){ui.tab='recipes';ui.rid=id;var r=byId(id);ui.srv=r?r.servings:4;ui.del=false;window.scrollTo(0,0)}
+function blank(){return{id:uid(),title:'',servings:4,book:ui.book||'',ings:[],steps:[],notes:'',src:''}}
+function lines(v){return v.split('\n').map(function(l){return l.trim()}).filter(Boolean)}
+document.addEventListener('click',function(e){
+  var t=e.target.closest('[data-act]');if(!t)return;
+  var a=t.dataset.act,id=t.dataset.id,v=t.dataset.v,r;
+  if(a==='scrim'){if(e.target===t){ui.sheet=null;render()}return}
+  if(a==='tab'){ui.tab=v;if(v!=='recipes')ui.rid=null;ui.del=false;ui.confirmClear=false;window.scrollTo(0,0)}
+  else if(a==='open'){openRecipe(id)}
+  else if(a==='back'){ui.rid=null;ui.del=false}
+  else if(a==='book'){ui.book=v}
+  else if(a==='new'){ui.sheet={type:'edit',isNew:true,r:blank()}}
+  else if(a==='edit'){r=byId(id);ui.sheet={type:'edit',isNew:false,r:JSON.parse(JSON.stringify(r))}}
+  else if(a==='parse'){
+    var p=parseRecipe($('#e-paste').value);
+    if(p.title)$('#e-title').value=p.title;
+    $('#e-srv').value=p.servings;
+    $('#e-ings').value=p.ings.map(ingText).join('\n');
+    $('#e-steps').value=p.steps.join('\n');
+    if(p.notes)$('#e-notes').value=p.notes;
+    toast(p.ings.length+' ingrediënten en '+p.steps.length+' stappen gevonden');
+    return;
+  }
+  else if(a==='save'){
+    var s=ui.sheet.r;
+    s.title=$('#e-title').value.trim()||'Zonder naam';
+    s.servings=Math.max(1,parseInt($('#e-srv').value,10)||4);
+    s.book=$('#e-book').value.trim();
+    s.ings=lines($('#e-ings').value).map(parseIng).filter(Boolean);
+    s.steps=lines($('#e-steps').value);
+    s.notes=$('#e-notes').value.trim();
+    var ix=S.recipes.findIndex(function(x){return x.id===s.id});
+    if(ix>=0)S.recipes[ix]=s;else S.recipes.unshift(s);
+    save();ui.sheet=null;openRecipe(s.id);
+  }
+  else if(a==='close'){ui.sheet=null}
+  else if(a==='srv'){ui.srv=Math.min(99,Math.max(1,ui.srv+(+v)))}
+  else if(a==='units'){ui.units=v}
+  else if(a==='tolist'){r=byId(id);var n=addToList(r.ings,ui.srv/(r.servings||1),r.id);toast(n+' ingrediënten op de lijst');ui.sheet=null}
+  else if(a==='planrec'){ui.sheet={type:'plan',rid:id}}
+  else if(a==='planok'){var d=$('#p-date').value||dk(new Date());(S.plan[d]=S.plan[d]||[]).push(id);save();ui.sheet=null;toast('Ingepland')}
+  else if(a==='pick'){ui.sheet={type:'pick',d:t.dataset.d}}
+  else if(a==='planadd'){var dd=t.dataset.d;(S.plan[dd]=S.plan[dd]||[]).push(id);save();ui.sheet=null}
+  else if(a==='unplan'){var arr=S.plan[t.dataset.d];arr.splice(+t.dataset.ix,1);if(!arr.length)delete S.plan[t.dataset.d];save()}
+  else if(a==='wk'){ui.week+=(+v)}
+  else if(a==='weeklist'){
+    var s0=weekStart(ui.week),cnt=0;
+    for(var i=0;i<7;i++){var x=new Date(s0);x.setDate(x.getDate()+i);(S.plan[dk(x)]||[]).forEach(function(rid){var rr=byId(rid);if(rr){addToList(rr.ings,1,rr.id);cnt++}})}
+    toast(cnt?cnt+' recepten op de lijst':'Er staat niets gepland deze week');
+  }
+  else if(a==='del'){
+    if(!ui.del){ui.del=true}else{S.recipes=S.recipes.filter(function(x){return x.id!==id});Object.keys(S.plan).forEach(function(k){S.plan[k]=S.plan[k].filter(function(x){return x!==id});if(!S.plan[k].length)delete S.plan[k]});save();ui.rid=null;ui.del=false}
+  }
+  else if(a==='tick'){var it=S.list.find(function(x){return x.id===id});if(it){it.done=!it.done;save()}}
+  else if(a==='cleardone'){S.list=S.list.filter(function(x){return !x.done});save()}
+  else if(a==='clearall'){if(!ui.confirmClear){ui.confirmClear=true}else{S.list=[];ui.confirmClear=false;save()}}
+  else if(a==='copylist'){
+    var txt=S.list.filter(function(x){return !x.done}).map(function(x){return '- '+(x.t||ingText(x))}).join('\n');
+    try{navigator.clipboard.writeText(txt).then(function(){toast('Lijst gekopieerd')},function(){toast('Kopiëren is geblokkeerd')})}catch(er){toast('Kopiëren is geblokkeerd')}
+    return;
+  }
+  else if(a==='backup'){ui.sheet={type:'backup'}}
+  else if(a==='bpantry'){S.budget.pantry[v]=!S.budget.pantry[v];save()}
+  else if(a==='bmake'){S.budget.amount=Math.max(1,S.budget.amount||30);S.budget.persons=Math.max(1,Math.min(12,S.budget.persons||2));save();makePlan()}
+  else if(a==='bprices'){ui.sheet={type:'prices'}}
+  else if(a==='pdone'){ui.sheet=null;if(ui.bplan)makePlan()}
+  else if(a==='preset'){S.prices={};save()}
+  else if(a==='bview'){ui.sheet={type:'brecipe',ri:ui.bplan.slots[+t.dataset.i]}}
+  else if(a==='bapply'){if(!ui.bplan.applied){applyPlan();toast('Menu staat in je planner en op de lijst')}}
+  else if(a==='bcopy'){
+    var ta=$('#b-text');ta.select();
+    try{navigator.clipboard.writeText(ta.value).then(function(){toast('Back-up gekopieerd')},function(){toast('Selecteer de tekst en kopieer zelf')})}catch(er){toast('Selecteer de tekst en kopieer zelf')}
+    return;
+  }
+  else if(a==='brestore'){
+    try{var d2=JSON.parse($('#b-text').value);if(!d2||!Array.isArray(d2.recipes))throw 0;S={recipes:d2.recipes,plan:d2.plan||{},list:d2.list||[],units:'orig'};save();ui.sheet=null;ui.rid=null;toast('Hersteld')}
+    catch(er){toast('Dit is geen geldige back-up');return}
+  }
+  else if(a==='cook'){ui.cook={rid:id,step:0,ing:false};lockOn()}
+  else if(a==='cookclose'){ui.cook=null;timer=null;lockOff()}
+  else if(a==='cstep'){var cr=byId(ui.cook.rid);ui.cook.step=Math.min(cr.steps.length-1,Math.max(0,ui.cook.step+(+v)));ui.cook.ing=false}
+  else if(a==='cing'){ui.cook.ing=!ui.cook.ing}
+  else if(a==='timer'){timer=Date.now()+(+t.dataset.sec)*1000}
+  render();
+});
+document.addEventListener('input',function(e){
+  if(e.target.id==='q'){ui.q=e.target.value;$('#rlist').innerHTML=recipeCards()}
+  else if(e.target.id==='b-amt'){S.budget.amount=parseFloat(e.target.value.replace(',','.'))||0;save()}
+  else if(e.target.id.indexOf('pr-')===0){var v2=parseFloat(e.target.value.replace(',','.')),k2=e.target.id.slice(3);if(v2>=0&&PD[k2]){var base=(PRICES&&PRICES.items&&PRICES.items[k2]&&PRICES.items[k2][0])||{n:PD[k2].n,pk:PD[k2].pk,pack:PD[k2].pack,est:true};S.prices=S.prices||{};S.prices[k2]={n:base.n,pk:base.pk,pack:base.pack,p:v2,est:!!base.est};save()}}
+  else if(e.target.id==='b-pers'){S.budget.persons=parseInt(e.target.value,10)||0;save()}
+});
+document.addEventListener('submit',function(e){
+  if(e.target.id==='addform'){
+    e.preventDefault();
+    var v=$('#additem').value.trim();if(!v)return;
+    var i=parseIng(v);if(i){addToList([i],1,'')}
+    render();var f=$('#additem');if(f)f.focus();
+  }
+});
+document.addEventListener('visibilitychange',function(){if(!document.hidden&&ui.cook)lockOn()});
+function loadPrices(){
+  var done=function(){if(ui.tab==='budget'&&!ui.sheet)render()};
+  try{
+    fetch('prices.json',{cache:'no-cache'}).then(function(r){return r.ok?r.json():Promise.reject()}).then(function(j){
+      if(j&&j.items){PRICES=j;try{localStorage.setItem(KEY+'.prices',JSON.stringify(j))}catch(e){}}done();
+    }).catch(function(){try{var c=localStorage.getItem(KEY+'.prices');if(c)PRICES=JSON.parse(c)}catch(e){}done()});
+  }catch(e){}
+}
+(function(){
+  var q=new URLSearchParams(location.search),t=[q.get('title'),q.get('text'),q.get('url')].filter(Boolean).join('\n');
+  if(t){
+    var r=blank(),pr=parseRecipe(t);
+    if(pr.ings.length||pr.steps.length){r.title=pr.title;r.servings=pr.servings;r.ings=pr.ings;r.steps=pr.steps;r.notes=pr.notes}
+    ui.tab='recipes';ui.sheet={type:'edit',isNew:true,r:r,paste:t};
+    try{history.replaceState(null,'',location.pathname)}catch(e){}
+  }
+})();
+if('serviceWorker' in navigator){try{navigator.serviceWorker.register('sw.js').catch(function(){})}catch(e){}}
+render();
+loadPrices();
+})();
+</script>
+</body>
+</html>

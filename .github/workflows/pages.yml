@@ -1,0 +1,42 @@
+name: Augurk bouwen en publiceren
+
+on:
+  push:
+    branches: [main]
+  schedule:
+    - cron: "17 4 * * *"   # elke dag rond 05:17 of 06:17 Nederlandse tijd
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Verse AH-prijzen ophalen
+        run: python3 scripts/update_prices.py --out prices.json
+        continue-on-error: true   # bij een fout blijft de vorige prices.json uit de repo staan
+      - name: Alleen de site-bestanden verzamelen
+        run: |
+          mkdir _site
+          cp -r index.html manifest.webmanifest sw.js prices.json icons _site/
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+      - id: deployment
+        uses: actions/deploy-pages@v4

@@ -251,8 +251,8 @@ function seed(){
     mk('Overnight oats',2,'Voorbeelden',['100 g havermout','250 ml melk','2 el chiazaad','1 el honing','1 banaan'],['Meng havermout, melk, chiazaad en honing in een pot.','Zet minstens 8 uur in de koelkast.','Snij de banaan erover vlak voor het eten.'])
   ],plan:{},list:[],units:'orig',budget:defBudget(),prices:{}};
 }
-function load(){try{var r=localStorage.getItem(KEY);if(r){var d=JSON.parse(r);if(d&&d.recipes){if(!d.budget)d.budget=defBudget();if(!d.budget.p1){d.budget.persons=1;d.budget.p1=true}if(!d.prices)d.prices={};return d}}}catch(e){}return seed()}
-function defBudget(){return{amount:30,persons:1,p1:true,pantry:{basis:true,bouillon:true,kruiden:true,soja:true}}}
+function load(){try{var r=localStorage.getItem(KEY);if(r){var d=JSON.parse(r);if(d&&d.recipes){if(!d.budget)d.budget=defBudget();if(!d.budget.p1){d.budget.persons=1;d.budget.p1=true}if(!d.budget.ex)d.budget.ex={groups:{},keys:{}};if(!d.prices)d.prices={};return d}}}catch(e){}return seed()}
+function defBudget(){return{amount:30,persons:1,p1:true,ex:{groups:{},keys:{}},pantry:{basis:true,bouillon:true,kruiden:true,soja:true}}}
 var S=load();
 function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
 var ui={bplan:null,tab:'budget',rid:null,q:'',book:'',srv:4,units:'orig',week:0,sheet:null,cook:null,del:false,confirmClear:false};
@@ -358,13 +358,25 @@ function planScore(slots,budget,persons,pantry,mode){
   if(c>budget)return 1000+c*10+pen;
   return pen-(Object.keys(cnt).length*10+Object.keys(tags).length*3)+c*.5;
 }
-function searchPlan(budget,persons,pantry,mode){
-  var best=null,bs=1e12,n=RC.length;
+var EXG={vlees:['Vlees',['gehakt','kipfilet']],vis:['Vis',['tonijn']],eieren:['Eieren',['eieren']],zuivel:['Zuivel',['melk','kaas']]};
+function exKeys(){
+  var ex=S.budget.ex||{groups:{},keys:{}},set={};
+  Object.keys(EXG).forEach(function(g){if(ex.groups[g])EXG[g][1].forEach(function(k){set[k]=1})});
+  Object.keys(ex.keys).forEach(function(k){if(ex.keys[k])set[k]=1});
+  return set;
+}
+function allowedIdx(){
+  var set=exKeys(),out=[];
+  RC.forEach(function(r,i){if(!r.i.some(function(a){return set[a[0]]}))out.push(i)});
+  return out;
+}
+function searchPlan(budget,persons,pantry,mode,pool){
+  var best=null,bs=1e12,n=pool.length;
   for(var r=0;r<8;r++){
-    var cur=[];for(var i=0;i<7;i++)cur.push(Math.floor(Math.random()*n));
+    var cur=[];for(var i=0;i<7;i++)cur.push(pool[Math.floor(Math.random()*n)]);
     var cs=planScore(cur,budget,persons,pantry,mode);
     for(var it=0;it<2500;it++){
-      var nx=cur.slice();nx[Math.floor(Math.random()*7)]=Math.floor(Math.random()*n);
+      var nx=cur.slice();nx[Math.floor(Math.random()*7)]=pool[Math.floor(Math.random()*n)];
       var ns=planScore(nx,budget,persons,pantry,mode),T=2*(1-it/2500)+.01;
       if(ns<cs||Math.random()<Math.exp((cs-ns)/T)){cur=nx;cs=ns}
       if(cs<bs){bs=cs;best=cur.slice()}
@@ -373,11 +385,12 @@ function searchPlan(budget,persons,pantry,mode){
   return best;
 }
 function makePlan(){
-  var b=S.budget,budget=b.amount,persons=b.persons;
-  var slots=searchPlan(budget,persons,b.pantry,'feasible'),pc=planCost(slots,persons,b.pantry),over=false;
-  if(pc.total>budget){slots=searchPlan(budget,persons,b.pantry,'cheap');pc=planCost(slots,persons,b.pantry);over=pc.total>budget}
+  var b=S.budget,budget=b.amount,persons=b.persons,pool=allowedIdx();
+  if(!pool.length){ui.bplan={none:true};return}
+  var slots=searchPlan(budget,persons,b.pantry,'feasible',pool),pc=planCost(slots,persons,b.pantry),over=false;
+  if(pc.total>budget){slots=searchPlan(budget,persons,b.pantry,'cheap',pool);pc=planCost(slots,persons,b.pantry);over=pc.total>budget}
   pc.items.sort(function(x,y){return y.cost-x.cost});
-  ui.bplan={slots:slots,cost:pc.total,items:pc.items,over:over,budget:budget,persons:persons,applied:false};
+  ui.bplan={few:pool.length<5,slots:slots,cost:pc.total,items:pc.items,over:over,budget:budget,persons:persons,applied:false};
 }
 function amtText(a,persons){
   var d=PD[a[0]];if(d.pantry)return null;
@@ -393,13 +406,16 @@ function viewBudget(){
   var h='<h2>Weekmenu op budget</h2><p class="muted" style="margin:0">Geef je weekbudget. De app kiest 7 avondgerechten en rekent uit wat je moet kopen.</p>'
    +'<div class="row" style="flex-wrap:nowrap;gap:12px"><div style="flex:1"><label for="b-amt">Budget in euro</label><input type="text" inputmode="decimal" id="b-amt" value="'+esc(String(b.amount).replace('.',','))+'"></div><div style="flex:1"><label for="b-pers">Personen</label><input type="text" inputmode="numeric" id="b-pers" value="'+b.persons+'"></div></div>'
    +'<label>Dit heb ik al in huis</label><div class="chips" style="flex-wrap:wrap;overflow:visible;padding-top:0">'+PANTRY.map(function(x){return '<button class="chip" data-act="bpantry" data-v="'+x[0]+'" aria-pressed="'+!!b.pantry[x[0]]+'">'+x[1]+'</button>'}).join('')+'</div>'
+   +'<label>Dit eet ik niet</label><div class="chips" style="flex-wrap:wrap;overflow:visible;padding-top:0">'+Object.keys(EXG).map(function(g){return '<button class="chip" data-act="bex" data-v="'+g+'" aria-pressed="'+!!b.ex.groups[g]+'">'+EXG[g][0]+'</button>'}).join('')+'<button class="chip" data-act="bexmore" aria-expanded="'+!!ui.exMore+'">'+(ui.exMore?'Minder':'Meer ingrediënten')+'</button></div>'
+   +(ui.exMore?'<div class="chips" style="flex-wrap:wrap;overflow:visible;padding-top:0">'+Object.keys(PD).filter(function(k){return !PD[k].pantry}).map(function(k){return '<button class="chip" data-act="bexk" data-v="'+k+'" aria-pressed="'+!!b.ex.keys[k]+'">'+esc(PD[k].n)+'</button>'}).join('')+'</div>':'')
    +'<p class="muted" style="font-size:13px;margin:12px 0 0">'+priceNote()+'</p>'
    +'<div class="row" style="margin-top:14px"><button class="btn" data-act="bmake">'+(p?'Maak een ander menu':'Maak weekmenu')+'</button><button class="btn ghost" data-act="bprices">Prijzen aanpassen</button></div>';
   if(!p)return h+'';
+  if(p.none)return h+'<p class="sum over" style="margin-top:20px">Met deze uitsluitingen blijft er geen enkel gerecht over. Haal een uitsluiting weg en probeer opnieuw.</p>';
   var pct=Math.min(100,Math.round(p.cost/Math.max(p.budget,1)*100));
   h+='<div class="sum'+(p.over?' over':'')+'"><div class="big2">'+eur(p.cost)+'</div><div>van '+eur(p.budget)+' voor '+p.persons+' '+(p.persons===1?'persoon':'personen')+'</div><div class="bar"><i style="width:'+pct+'%"></i></div>'
    +'<p style="margin:10px 0 0">'+(p.over?'Dit past niet in je budget. Dit is het goedkoopste menu dat ik kan maken. Je hebt ongeveer '+eur(p.cost)+' nodig.':'Je houdt ongeveer '+eur(p.budget-p.cost)+' over.')+'</p></div>';
-  h+='<h3>Avondeten</h3>';
+  h+=(p.few?'<p class="muted" style="margin:14px 0 0">Er blijven maar weinig gerechten over, dus je krijgt veel herhaling.</p>':'')+'<h3>Avondeten</h3>';
   var today=new Date();today.setHours(12,0,0,0);
   p.slots.forEach(function(ri,i){
     var d=new Date(today);d.setDate(d.getDate()+i);
@@ -629,6 +645,9 @@ document.addEventListener('click',function(e){
   else if(a==='backup'){ui.sheet={type:'backup'}}
   else if(a==='bpantry'){S.budget.pantry[v]=!S.budget.pantry[v];save()}
   else if(a==='bmake'){S.budget.amount=Math.max(1,S.budget.amount||30);S.budget.persons=Math.max(1,Math.min(12,S.budget.persons||2));save();makePlan()}
+  else if(a==='bex'){S.budget.ex.groups[v]=!S.budget.ex.groups[v];save();ui.bplan=null}
+  else if(a==='bexk'){S.budget.ex.keys[v]=!S.budget.ex.keys[v];save();ui.bplan=null}
+  else if(a==='bexmore'){ui.exMore=!ui.exMore}
   else if(a==='bprices'){ui.sheet={type:'prices'}}
   else if(a==='pdone'){ui.sheet=null;if(ui.bplan)makePlan()}
   else if(a==='preset'){S.prices={};save()}

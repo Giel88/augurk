@@ -300,6 +300,20 @@ var PD={
  melk:{n:'melk',pk:1000,u:'ml',p:1.15,pack:'pak 1 l'},
  bloem:{n:'bloem',pk:1000,u:'g',p:.99,pack:'pak 1 kg'},
  tonijn:{n:'tonijn',pk:1,u:'blik',p:1.35,pack:'blik'},
+ feta:{n:'feta',pk:200,u:'g',p:2.35,pack:'blok 200 g'},
+ zoeteap:{n:'zoete aardappelblokjes',pk:450,u:'g',p:1.59,pack:'zak 450 g'},
+ yoghurt:{n:'Griekse yoghurt',pk:500,u:'g',p:1.49,pack:'pak 500 g'},
+ ketjap:{n:'ketjap manis',pk:500,u:'ml',p:1.49,pack:'fles 0,5 l'},
+ couscous:{n:'couscous',pk:400,u:'g',p:1.29,pack:'pak 400 g'},
+ kookroom:{n:'kookroom',pk:250,u:'ml',p:.99,pack:'pak 250 ml'},
+ pesto:{n:'pesto',pk:190,u:'g',p:1.15,pack:'pot 190 g'},
+ mozzarella:{n:'mozzarella',pk:200,u:'g',p:.99,pack:'bol 200 g'},
+ citroen:{n:'citroen',pk:1,u:'',p:.69,pack:'1 stuk'},
+ aubergine:{n:'aubergine',pk:1,u:'',p:.59,pack:'1 stuk'},
+ komkommer:{n:'komkommer',pk:1,u:'',p:.85,pack:'1 stuk'},
+ cherrytomaten:{n:'cherrytomaten',pk:250,u:'g',p:1.05,pack:'bakje 250 g'},
+ noedels:{n:'woknoedels',pk:248,u:'g',p:1.19,pack:'pak 248 g'},
+ gnocchi:{n:'gnocchi',pk:500,u:'g',p:1.49,pack:'pak 500 g'},
  basis:{n:'olie, zout en peper',pk:1,u:'',p:4.5,pack:'basis',pantry:'basis'},
  bouillon:{n:'bouillonblokjes',pk:1,u:'',p:1.09,pack:'doosje',pantry:'bouillon'},
  kruiden:{n:'kerrie, komijn en paprikapoeder',pk:1,u:'',p:3,pack:'3 potjes',pantry:'kruiden'},
@@ -314,7 +328,7 @@ var RC=[
  {t:'Pasta met broccoli en knoflook',tag:'vega',min:20,i:[['pasta',200],['broccoli',1],['knoflook',3],['kaas',40],['basis',1]],s:['Kook de pasta en gooi de broccoliroosjes de laatste 4 minuten mee.','Bak de knoflook kort in olie.','Meng pasta en broccoli met de knoflook.','Strooi de kaas erover.']},
  {t:'Bloemkool-aardappelschotel',tag:'vega',min:45,i:[['aardappelen',600],['bloemkool',1],['kaas',80],['melk',150],['bloem',20],['basis',1]],s:['Kook de aardappelen in plakjes en de bloemkool in roosjes beide bijna gaar.','Maak een saus van bloem, olie en melk met zout en peper.','Schep alles in een schaal, giet de saus erover en strooi de kaas erop.','Bak 20 minuten in de oven op 200 graden.']},
  {t:'Wraps met kip en paprika',tag:'vlees',min:25,i:[['kipfilet',250],['wraps',4],['paprika',1],['ui',1],['kaas',40],['basis',1],['kruiden',1]],s:['Snijd de kip in reepjes en bak met paprikapoeder en komijn gaar.','Bak de ui en paprika mee.','Verwarm de wraps.','Vul ze met kip, groente en kaas.']},
- {t:'Spinazie met ei en aardappel',tag:'ei',min:30,i:[['aardappelen',600],['spinazie',300],['eieren',4],['basis',1]],s:['Kook de aardappelen gaar.','Verwarm de spinazie in een pan met een beetje olie en peper.','Bak of kook de eieren.','Serveer alles samen.']},
+ {t:'Spinaziestamppot met gebakken ei en kaas',tag:'ei',min:30,i:[['aardappelen',600],['spinazie',300],['eieren',2],['kaas',40],['basis',1],['kruiden',1]],s:['Kook de aardappelen gaar en laat de spinazie ontdooien.','Stamp de aardappelen met een scheut melk of water, peper en een snuf nootmuskaat.','Roer de spinazie en de helft van de kaas erdoor en laat even sudderen.','Bak de eieren in een klont boter of olie en leg ze erop met de rest van de kaas.']},
  {t:'Kikkererwtencurry met rijst',tag:'vega',min:30,i:[['kikkererwten',1],['tomatenblokjes',1],['ui',1],['knoflook',2],['rijst',150],['basis',1],['kruiden',1]],s:['Bak ui en knoflook met kerrie in olie.','Voeg kikkererwten en tomatenblokjes toe.','Laat 15 minuten pruttelen.','Serveer met rijst.']},
  {t:'Tonijnpasta met tomaat',tag:'vis',min:25,i:[['pasta',200],['tonijn',1],['tomatenblokjes',1],['ui',1],['knoflook',2],['basis',1]],s:['Bak ui en knoflook in olie.','Voeg de tomatenblokjes toe en laat 10 minuten pruttelen.','Roer de uitgelekte tonijn erdoor.','Meng met de gekookte pasta.']},
  {t:'Linzensoep met wortel',tag:'vega',min:35,i:[['linzen',150],['wortelen',300],['ui',1],['aardappelen',200],['bouillon',1],['basis',1]],s:['Bak de ui in olie.','Voeg wortel, aardappel in blokjes, linzen, bouillon en 1 liter water toe.','Kook 25 minuten zacht.','Pureer een deel en breng op smaak.']},
@@ -326,8 +340,24 @@ var RC=[
  {t:'Stamppot spitskool',tag:'vlees',min:35,i:[['aardappelen',700],['spitskool',1],['gehakt',250],['melk',100],['basis',1]],s:['Kook de aardappelen gaar.','Bak het gehakt rul met zout en peper.','Voeg de gesneden spitskool kort mee.','Stamp alles met de melk tot een stamppot.']},
  {t:'Hartige pannenkoeken met kaas',tag:'ei',min:30,i:[['bloem',150],['eieren',2],['melk',300],['kaas',60],['ui',1],['basis',1]],s:['Klop bloem, eieren, melk en een snufje zout tot een glad beslag.','Bak dunne pannenkoeken in olie.','Beleg met kaas en gebakken ui.','Vouw dicht en laat de kaas smelten.']},
  {t:'Bloemkoolcurry met aardappel',tag:'vega',min:35,i:[['bloemkool',1],['aardappelen',400],['kokosmelk',200],['ui',1],['knoflook',2],['basis',1],['kruiden',1]],s:['Bak ui en knoflook met kerrie in olie.','Voeg aardappelblokjes, bloemkoolroosjes en kokosmelk toe.','Voeg een bodempje water toe en laat 20 minuten zacht koken.','Breng op smaak met zout en peper.']},
- {t:'Tomatensoep met pasta',tag:'vega',min:25,i:[['tomatenblokjes',2],['ui',1],['pasta',100],['wortelen',150],['bouillon',1],['basis',1]],s:['Bak ui en wortel in olie.','Voeg tomatenblokjes, bouillon en 600 ml water toe.','Kook 10 minuten, pureer glad.','Kook de pasta apart en doe die in de soep.']}
-];
+ {t:'Tomatensoep met pasta',tag:'vega',min:25,i:[['tomatenblokjes',2],['ui',1],['pasta',100],['wortelen',150],['bouillon',1],['basis',1]],s:['Bak ui en wortel in olie.','Voeg tomatenblokjes, bouillon en 600 ml water toe.','Kook 10 minuten, pureer glad.','Kook de pasta apart en doe die in de soep.']},
+ {t:'Shakshuka met feta',tag:'ei',min:30,i:[['eieren',4],['tomatenblokjes',1],['paprika',1],['ui',1],['knoflook',2],['feta',50],['basis',1],['kruiden',1]],s:['Bak ui, paprika en knoflook zacht met komijn en paprikapoeder.','Voeg de tomatenblokjes toe en laat 10 minuten inkoken tot een dikke saus.','Maak kuiltjes, breek de eieren erin en laat ze met het deksel erop stollen.','Kruimel de feta erover en eet met rijst of brood.']},
+ {t:'Pasta met pesto, mozzarella en tomaat',tag:'vega',min:20,i:[['pasta',200],['pesto',100],['mozzarella',100],['cherrytomaten',125],['basis',1]],s:['Kook de pasta beetgaar.','Bak de halve cherrytomaten kort in olie tot ze openbarsten.','Meng de pasta met de pesto en de tomaten.','Scheur de mozzarella erover en serveer direct.']},
+ {t:'Gnocchi uit de oven met tomaat en mozzarella',tag:'vega',min:30,i:[['gnocchi',500],['tomatenblokjes',1],['mozzarella',100],['knoflook',2],['basis',1],['kruiden',1]],s:['Verwarm de oven voor op 210 graden.','Meng gnocchi, tomatenblokjes, knoflook, peper en zout in een ovenschaal.','Verdeel de mozzarella erover.','Bak 20 minuten tot de kaas goudbruin is.']},
+ {t:'Couscous met geroosterde groente en feta',tag:'vega',min:35,i:[['couscous',150],['courgette',1],['paprika',1],['aubergine',1],['feta',100],['citroen',1],['basis',1],['kruiden',1]],s:['Snijd courgette, paprika en aubergine in blokken en rooster ze 25 minuten op 210 graden met olie, zout en paprikapoeder.','Giet kokend water over de couscous en laat 5 minuten staan.','Meng de groente door de couscous met het sap van de citroen.','Kruimel de feta erover.']},
+ {t:'Champignonstroganoff met rijst',tag:'vega',min:30,i:[['champignons',250],['ui',1],['kookroom',125],['rijst',150],['knoflook',2],['soja',1],['basis',1],['kruiden',1]],s:['Bak de champignons in een droge, hete pan bruin en haal ze eruit.','Bak ui en knoflook met paprikapoeder zacht.','Voeg de champignons, de room en een scheut sojasaus toe en laat 5 minuten inkoken.','Serveer met rijst.']},
+ {t:'Nasi met ei en ketjap',tag:'ei',min:25,i:[['rijst',150],['eieren',2],['groentemix',300],['ui',1],['knoflook',2],['ketjap',30],['basis',1]],s:['Kook de rijst en laat hem uitdampen, liefst een dag oud.','Roerbak ui, knoflook en groente op hoog vuur.','Voeg de rijst en de ketjap toe en bak alles krokant.','Bak de eieren apart en leg ze erop.']},
+ {t:'Ketjapnoedels met groente',tag:'vega',min:20,i:[['noedels',240],['groentemix',300],['ui',1],['knoflook',2],['ketjap',40],['soja',1],['basis',1]],s:['Verwarm de noedels volgens de verpakking.','Roerbak ui, knoflook en groente op hoog vuur.','Voeg de noedels toe met ketjap en een scheut sojasaus.','Bak nog 2 minuten en serveer.']},
+ {t:'Zoete aardappelcurry met kikkererwten',tag:'vega',min:35,i:[['zoeteap',450],['kikkererwten',1],['kokosmelk',200],['ui',1],['knoflook',2],['basis',1],['kruiden',1]],s:['Bak ui en knoflook met kerrie in olie.','Voeg de zoete aardappel, kikkererwten en kokosmelk toe met een bodempje water.','Laat 15 minuten zachtjes koken tot de aardappel zacht is.','Breng op smaak met zout, peper en wat citroensap als je dat hebt.']},
+ {t:'Zoete aardappel met kikkererwten en yoghurt',tag:'vega',min:35,i:[['zoeteap',450],['kikkererwten',1],['yoghurt',150],['citroen',1],['basis',1],['kruiden',1]],s:['Rooster de zoete aardappel 20 minuten op 210 graden met olie, zout en paprikapoeder.','Voeg de uitgelekte kikkererwten toe en rooster nog 10 minuten tot ze krokant zijn.','Roer de yoghurt los met citroensap en een snufje zout.','Schep de yoghurtsaus over de groenten.']},
+ {t:'Linzendal met spinazie en rijst',tag:'vega',min:35,i:[['linzen',150],['spinazie',300],['tomatenblokjes',1],['ui',1],['knoflook',2],['rijst',150],['basis',1],['kruiden',1]],s:['Bak ui en knoflook met kerrie en komijn.','Voeg de linzen, de tomatenblokjes en 300 ml water toe en laat 20 minuten koken.','Roer de spinazie erdoor tot hij is ontdooid.','Serveer met rijst.']},
+ {t:'Pasta alla norma met aubergine',tag:'vega',min:35,i:[['pasta',200],['aubergine',1],['tomatenblokjes',1],['knoflook',2],['kaas',40],['basis',1],['kruiden',1]],s:['Bak de aubergineblokjes in veel olie goudbruin.','Voeg knoflook en de tomatenblokjes toe en laat 10 minuten pruttelen.','Kook de pasta en meng met de saus.','Strooi de kaas erover.']},
+ {t:'Mexicaanse bonenwraps met yoghurt',tag:'vega',min:25,i:[['kidneybonen',1],['mais',1],['paprika',1],['wraps',4],['kaas',40],['yoghurt',100],['ui',1],['basis',1],['kruiden',1]],s:['Bak ui en paprika met komijn en paprikapoeder.','Voeg de bonen en de mais toe en bak 5 minuten.','Roer de yoghurt los met zout als koele saus.','Vul de wraps met bonenmix, kaas en yoghurt.']},
+ {t:'Romige gnocchi met spinazie',tag:'vega',min:20,i:[['gnocchi',500],['spinazie',300],['kookroom',125],['kaas',40],['knoflook',2],['basis',1],['kruiden',1]],s:['Bak de gnocchi in olie krokant bruin.','Voeg knoflook en de spinazie toe tot hij is ontdooid.','Roer de room en een snuf nootmuskaat erdoor en laat 3 minuten inkoken.','Strooi de kaas erover.']},
+ {t:'Pastasalade met feta en komkommer',tag:'vega',min:20,i:[['pasta',200],['feta',100],['cherrytomaten',125],['komkommer',1],['citroen',1],['basis',1],['kruiden',1]],s:['Kook de pasta, spoel af en laat afkoelen.','Snijd komkommer en tomaten in stukjes.','Meng alles met olie, citroensap, peper en oregano.','Kruimel de feta erover.']}
+];var AP3=['Shakshuka met feta','Pasta met pesto, mozzarella en tomaat','Gnocchi uit de oven met tomaat en mozzarella','Couscous met geroosterde groente en feta','Champignonstroganoff met rijst','Nasi met ei en ketjap','Ketjapnoedels met groente','Zoete aardappelcurry met kikkererwten','Zoete aardappel met kikkererwten en yoghurt','Mexicaanse bonenwraps met yoghurt','Romige gnocchi met spinazie','Pastasalade met feta en komkommer','Pasta alla norma met aubergine','Rode linzencurry met rijst','Kikkererwtencurry met rijst','Chili sin carne met rijst','Tonijnpasta met tomaat','Wraps met kip en paprika'];
+var AP1=['Linzensoep met wortel','Tomatensoep met pasta','Pasta met broccoli en knoflook','Spaanse aardappelomelet','Spinaziestamppot met gebakken ei en kaas','Bloemkool-aardappelschotel','Stamppot spitskool','Gehaktballen met aardappel en wortel'];
+RC.forEach(function(r){r.a=AP3.indexOf(r.t)>=0?3:AP1.indexOf(r.t)>=0?1:2});
 function eur(x){return '\u20ac '+x.toFixed(2).replace('.',',')}
 var PRICES=null;
 function optsFor(k){
@@ -350,15 +380,15 @@ function planCost(slots,persons,pantry){
   return{total:total,items:items};
 }
 function planScore(slots,budget,persons,pantry,mode){
-  var c=planCost(slots,persons,pantry).total,cnt={},pen=0,meat=0,tags={};
-  slots.forEach(function(ri,i){cnt[ri]=(cnt[ri]||0)+1;if(RC[ri].tag==='vlees')meat++;tags[RC[ri].tag]=1;if(i&&slots[i-1]===ri)pen+=40});
+  var c=planCost(slots,persons,pantry).total,cnt={},pen=0,meat=0,tags={},ap=0;
+  slots.forEach(function(ri,i){ap+=RC[ri].a;cnt[ri]=(cnt[ri]||0)+1;if(RC[ri].tag==='vlees')meat++;tags[RC[ri].tag]=1;if(i&&slots[i-1]===ri)pen+=40});
   Object.keys(cnt).forEach(function(k){if(cnt[k]>2)pen+=500*(cnt[k]-2)});
   if(meat>3)pen+=200*(meat-3);
   if(mode==='cheap')return c+pen;
   if(c>budget)return 1000+c*10+pen;
-  return pen-(Object.keys(cnt).length*10+Object.keys(tags).length*3)+c*.5;
+  return pen-(Object.keys(cnt).length*10+Object.keys(tags).length*3+ap*4)+c*.15;
 }
-var EXG={vlees:['Vlees',['gehakt','kipfilet']],vis:['Vis',['tonijn']],eieren:['Eieren',['eieren']],zuivel:['Zuivel',['melk','kaas']]};
+var EXG={vlees:['Vlees',['gehakt','kipfilet']],vis:['Vis',['tonijn']],eieren:['Eieren',['eieren']],zuivel:['Zuivel',['melk','kaas','feta','mozzarella','kookroom','yoghurt']]};
 function exKeys(){
   var ex=S.budget.ex||{groups:{},keys:{}},set={};
   Object.keys(EXG).forEach(function(g){if(ex.groups[g])EXG[g][1].forEach(function(k){set[k]=1})});

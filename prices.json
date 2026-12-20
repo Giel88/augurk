@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-20T13:08Z",
+ "updated": "2026-12-20T13:24Z",
  "source": "Checkjebon (AH)",
  "items": {
   "pasta": [
@@ -392,6 +392,160 @@
     "pk": 1000.0,
     "pack": "1 kg",
     "l": "wi36783/ah-tarwebloem"
+   }
+  ],
+  "feta": [
+   {
+    "n": "AH Griekse feta",
+    "p": 2.35,
+    "pk": 200.0,
+    "pack": "200 g",
+    "l": "wi462469/ah-griekse-feta"
+   }
+  ],
+  "zoeteap": [
+   {
+    "n": "AH Zoete aardappelblokjes",
+    "p": 1.59,
+    "pk": 450.0,
+    "pack": "450 g",
+    "l": "wi582492/ah-zoete-aardappelblokjes"
+   },
+   {
+    "n": "AH Zoete aardappelblokjes",
+    "p": 3.79,
+    "pk": 600.0,
+    "pack": "600 g",
+    "l": "wi580676/ah-zoete-aardappelblokjes"
+   },
+   {
+    "n": "AH Zoete aardappelblokjes",
+    "p": 2.59,
+    "pk": 400.0,
+    "pack": "400 g",
+    "l": "wi436415/ah-zoete-aardappelblokjes"
+   }
+  ],
+  "yoghurt": [
+   {
+    "n": "AH Yoghurt Griekse stijl 0% vet",
+    "p": 1.49,
+    "pk": 500.0,
+    "pack": "500 g",
+    "l": "wi228639/ah-yoghurt-griekse-stijl-0-vet"
+   },
+   {
+    "n": "AH Yoghurt Griekse stijl",
+    "p": 2.29,
+    "pk": 600.0,
+    "pack": "600 g",
+    "l": "wi412578/ah-yoghurt-griekse-stijl"
+   }
+  ],
+  "ketjap": [
+   {
+    "n": "AH Ketjap manis",
+    "p": 1.49,
+    "pk": 500.0,
+    "pack": "0,5 l",
+    "l": "wi388293/ah-ketjap-manis"
+   }
+  ],
+  "couscous": [
+   {
+    "n": "AH Couscous",
+    "p": 1.29,
+    "pk": 400.0,
+    "pack": "400 g",
+    "l": "wi525361/ah-couscous"
+   }
+  ],
+  "kookroom": [
+   {
+    "n": "AH Kookroom",
+    "p": 0.99,
+    "pk": 250.0,
+    "pack": "250 ml",
+    "l": "wi509631/ah-kookroom"
+   },
+   {
+    "n": "AH Kookroom 20%",
+    "p": 0.99,
+    "pk": 200.0,
+    "pack": "200 ml",
+    "l": "wi475117/ah-kookroom-20"
+   }
+  ],
+  "pesto": [
+   {
+    "n": "AH Groene pesto",
+    "p": 1.15,
+    "pk": 190.0,
+    "pack": "190 g",
+    "l": "wi170655/ah-groene-pesto"
+   }
+  ],
+  "mozzarella": [
+   {
+    "n": "AH Mozzarella",
+    "p": 0.99,
+    "pk": 200.0,
+    "pack": "200 g",
+    "l": "wi506235/ah-mozzarella"
+   }
+  ],
+  "citroen": [
+   {
+    "n": "AH Citroen",
+    "p": 0.69,
+    "pk": 1,
+    "pack": "per stuk",
+    "l": "wi230708/ah-citroen"
+   }
+  ],
+  "aubergine": [
+   {
+    "n": "AH Aubergine",
+    "p": 0.59,
+    "pk": 1,
+    "pack": "per stuk",
+    "l": "wi4180/ah-aubergine"
+   }
+  ],
+  "komkommer": [
+   {
+    "n": "AH Komkommer",
+    "p": 0.85,
+    "pk": 1,
+    "pack": "per stuk",
+    "l": "wi54074/ah-komkommer"
+   }
+  ],
+  "cherrytomaten": [
+   {
+    "n": "AH Cherrytomaten",
+    "p": 1.05,
+    "pk": 250.0,
+    "pack": "250 g",
+    "l": "wi4137/ah-cherrytomaten"
+   }
+  ],
+  "noedels": [
+   {
+    "n": "AH Woknoedels",
+    "p": 1.19,
+    "pk": 248.0,
+    "pack": "248 g",
+    "l": "wi505269/ah-woknoedels"
+   }
+  ],
+  "gnocchi": [
+   {
+    "n": "AH Gnocchi",
+    "p": 1.49,
+    "pk": 500.0,
+    "pack": "500 g",
+    "l": "wi210482/ah-gnocchi"
    }
   ]
  }

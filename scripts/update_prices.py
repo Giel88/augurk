@@ -41,6 +41,20 @@ CFG = {
  "kaas": (r"^(AH Geraspte kaas.*|De Zaanse Hoeve .* geraspt)$", "g", 100, 400),
  "melk": (r"^AH (Halfvolle|Volle) melk$", "ml", 500, 1500),
  "bloem": (r"^AH Tarwebloem$", "g", 500, 1500),
+ "feta": (r"^AH Griekse feta$", "g", 100, 300),
+ "zoeteap": (r"^AH Zoete aardappelblokjes$", "g", 300, 700),
+ "yoghurt": (r"^AH Yoghurt Griekse stijl( \d+% vet)?$", "g", 400, 700),
+ "ketjap": (r"^AH Ketjap manis$", "ml", 200, 1000),
+ "couscous": (r"^AH Couscous$", "g", 300, 600),
+ "kookroom": (r"^AH Kookroom( 20%)?$", "ml", 150, 300),
+ "pesto": (r"^AH (Pesto rosso|Groene pesto)$", "g", 150, 250),
+ "mozzarella": (r"^AH Mozzarella$", "g", 100, 300),
+ "citroen": (r"^AH Citroen$", "each", 0, 99999),
+ "aubergine": (r"^AH Aubergine$", "each", 0, 99999),
+ "komkommer": (r"^AH Komkommer$", "each", 0, 99999),
+ "cherrytomaten": (r"^AH Cherrytomaten$", "g", 200, 500),
+ "noedels": (r"^AH Woknoedels$", "g", 200, 300),
+ "gnocchi": (r"^AH Gnocchi$", "g", 400, 600),
 }
 
 SIZE = re.compile(r"^(?:ca\.\s*)?([\d.,]+)\s*(kg|g|gram|l|ml|stuks?)$", re.I)
